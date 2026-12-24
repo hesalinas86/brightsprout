@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BrightSprout" />
+  <title>BrightSprout Learning — K–3 Adaptive App</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="apple-touch-icon.png" />
+  <style>
+    /* =====================================================================
+       CUSTOM IPAD-FRIENDLY STYLES & ANIMATIONS
+       Rounded typography, large tap targets, smooth tactile feedback
+       ===================================================================== */
+    :root {
+      --bg-cream: #FFFBF2;
+      --card-white: #FFFFFF;
+      --ink-dark: #2B3445;
+      --mint: #2EC4B6;
+      --sky: #3A86FF;
+      --sun: #FFB703;
+      --coral: #FF6B6B;
+      --grape: #8338EC;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      box-sizing: border-box;
+      -webkit-user-select: none; /* Safari still needs the prefix */
+      user-select: none;
+    }
+    /* Inputs must stay selectable, or iPad Safari refuses to let you type in them */
+    input {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    /* Stops double-tap zoom while keeping normal scrolling */
+    html, body, button, label, input {
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: "Nunito", "Quicksand", "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #FFFBF2 0%, #F0F7FF 50%, #F7F2FF 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .tap-btn {
+      min-height: 62px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .tap-btn:active {
+      transform: scale(0.96);
+    }
+
+    .shadow-soft {
+      box-shadow: 0 10px 28px -8px rgba(43, 52, 69, 0.12), 0 4px 10px -4px rgba(43, 52, 69, 0.06);
+    }
+
+    .shadow-3d-blue {
+      box-shadow: 0 5px 0 #2563EB;
+    }
+    .shadow-3d-blue:active {
+      box-shadow: 0 1px 0 #2563EB;
+      transform: translateY(4px);
+    }
+
+    .shadow-3d-green {
+      box-shadow: 0 5px 0 #0D9488;
+    }
+    .shadow-3d-green:active {
+      box-shadow: 0 1px 0 #0D9488;
+      transform: translateY(4px);
+    }
+
+    .shadow-3d-amber {
+      box-shadow: 0 5px 0 #D97706;
+    }
+    .shadow-3d-amber:active {
+      box-shadow: 0 1px 0 #D97706;
+      transform: translateY(4px);
+    }
+
+    .shadow-3d-slate {
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+    .shadow-3d-slate:active {
+      box-shadow: 0 1px 0 #CBD5E1;
+      transform: translateY(3px);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(140px) rotate(360deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confettiFall 1s ease-out forwards;
+    }
+
+    /* Ten-frame grid cell */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px;
+      background: #F8FAFC;
+      border: 3px solid #94A3B8;
+      border-radius: 14px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .ten-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+    }
+    .dot-a {
+      width: 72%;
+      height: 72%;
+      border-radius: 9999px;
+      background: #3A86FF;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+    }
+    .dot-b {
+      width: 72%;
+      height: 72%;
+      border-radius: 9999px;
+      background: #FFB703;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+    }
+    .dot-ghost {
+      width: 72%;
+      height: 72%;
+      border-radius: 9999px;
+      border: 3px dashed #10B981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* Reading tile */
+    .phoneme-tile {
+      min-width: 68px;
+      min-height: 68px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      border-radius: 16px;
+      border: 3px solid #3A86FF;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      box-shadow: 0 4px 0 #93C5FD;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .phoneme-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #93C5FD;
+    }
+    .phoneme-tile.tapped {
+      background: #DCFCE7;
+      border-color: #10B981;
+      color: #047857;
+      box-shadow: 0 4px 0 #6EE7B7;
+    }
+
+    /* Hands-on math helpers */
+    .ten-frame.big { max-width: 400px; }
+    .frame-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .frame-pair .ten-frame { width: 296px; max-width: 296px; margin: 0; }
+    button.ten-cell { cursor: pointer; padding: 0; min-width: 44px; min-height: 44px; }
+    button.ten-cell:active { transform: scale(0.92); }
+    .ten-cell .dot-a, .ten-cell .dot-b, .ten-cell .dot-ghost, .ten-cell .dot-emoji {
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.35rem; color: #FFFFFF;
+    }
+    .ten-cell .dot-b { color: #5B3A00; }
+    .ten-cell .dot-ghost { color: #047857; }
+    .ten-cell .dot-emoji { font-size: 2rem; }
+    .ten-cell.counted { background: #DCFCE7; border: 2px solid #10B981; }
+    .ten-cell .count-num { font-weight: 900; font-size: 1.6rem; color: #047857; }
+
+    /* iPad held sideways: tighten the spacing so questions fit without scrolling */
+    @media (orientation: landscape) and (max-height: 800px) {
+      body { padding-top: 10px !important; padding-bottom: 10px !important; }
+      #app > header { margin-bottom: 10px; padding-top: 6px; padding-bottom: 6px; }
+      #app > footer { margin-top: 8px; }
+      .q-card { padding: 18px 28px !important; }
+      .q-card .q-prompt { margin-bottom: 8px; }
+      .q-card .q-display { margin-top: 8px; margin-bottom: 8px; }
+      .q-card .q-options { margin-top: 12px; }
+      .q-card .q-options.math-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+  <!-- COMPILED STYLES: generated from the class names used in this file, so the app needs no
+       outside style service. If you add a NEW utility class, this block must be regenerated. -->
+  <style id="compiled-css">*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.inset-0{inset:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-24{height:6rem}.h-28{height:7rem}.h-5{height:1.25rem}.h-8{height:2rem}.max-h-\[90dvh\]{max-height:90dvh}.w-10{width:2.5rem}.w-12{width:3rem}.w-24{width:6rem}.w-28{width:7rem}.w-36{width:9rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-4{border-bottom-width:4px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-violet-500{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/80{background-color:#fffbebcc}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:#0f172a80}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:#fff3}.bg-white\/90{background-color:#ffffffe6}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:#34d39900 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:#38bdf800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-2{padding-left:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px #00000040;--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 #0000000d;--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-sky-300:hover{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-teal-600:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.hover\:bg-violet-200:hover{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.focus\:border-violet-500:focus{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid #0000;outline-offset:2px}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:p-6{padding:1.5rem}}</style>
+</head>
+<body class="p-3 sm:p-5 md:p-6">
+
+  <!-- =====================================================================
+       APP SHELL / ROOT CONTAINER
+       ===================================================================== -->
+  <div id="app" class="w-full max-w-4xl mx-auto flex-1 flex flex-col">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/90 backdrop-blur rounded-3xl px-4 py-3 shadow-soft border border-white">
+      <div class="flex items-center gap-3">
+        <button id="btn-home" onclick="goHome()" class="tap-btn flex items-center gap-2 px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-lg" style="min-height:48px;">
+          <span class="text-2xl">🌱</span>
+          <span class="hidden sm:inline">BrightSprout</span>
+        </button>
+        <div id="active-profile-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-2xl bg-sky-50 border border-sky-200 font-bold text-sky-900 text-sm sm:text-base">
+          <span id="badge-avatar">🦁</span>
+          <span id="badge-name">Explorer</span>
+          <span class="ml-1 px-2 py-0.5 rounded-full bg-amber-400 text-white text-xs font-extrabold">⭐ <span id="badge-stars">0</span></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- ENGAGEMENT TIMER (Visible when a profile is active) -->
+        <div id="timer-widget" class="hidden items-center gap-2 bg-slate-100 rounded-2xl px-3 py-1.5 border border-slate-200">
+          <button onclick="toggleTimerPause()" id="btn-timer-pause" title="Pause or Resume Timer" class="w-8 h-8 rounded-full bg-white shadow flex items-center justify-center text-sm font-bold">
+            ⏸️
+          </button>
+          <div class="leading-tight text-left">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Session</div>
+            <div id="timer-display" class="text-sm font-extrabold text-slate-800 tabular-nums">00:00</div>
+          </div>
+          <div class="hidden sm:block ml-1 pl-2 border-l border-slate-300 leading-tight">
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Today</div>
+            <div id="today-total-display" class="text-xs font-extrabold text-emerald-600">0m</div>
+          </div>
+        </div>
+
+        <!-- MUTE TOGGLE -->
+        <button id="btn-mute" onclick="toggleMute()" class="tap-btn w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xl border border-slate-200" style="min-height:48px;" title="Mute/Unmute Sounds">
+          🔊
+        </button>
+
+        <!-- PARENT GATE BUTTON -->
+        <button onclick="openParentGate()" class="tap-btn px-3 h-12 rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-bold text-sm flex items-center gap-1.5 border border-violet-200" style="min-height:48px;">
+          <span>🔒</span>
+          <span class="hidden sm:inline">Parents</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main id="main-view" class="flex-1 flex flex-col justify-center">
+      <!-- Dynamic screens rendered via JavaScript -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="app-footer" class="mt-6 text-center text-xs text-slate-400 font-semibold">
+      BrightSprout Learning • Progress saves automatically on this device
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL OVERLAY (For Parent Gate, Parent Dashboard, & Alerts)
+       ===================================================================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="modal-content" class="bg-white rounded-3xl shadow-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto p-6 animate-pop border-4 border-white">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: MODULAR CURRICULUM + ADAPTIVE ENGINE + UI
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       1. MODULAR CURRICULUM BANK (EDIT HERE TO CUSTOMIZE CONTENT!)
+       ---------------------------------------------------------------------
+       You can easily swap word lists, add reading passages, or adjust math
+       ranges right here without touching any UI or storage code.
+       ===================================================================== */
+    const CURRICULUM_BANK = {
+      reading: {
+        // Tier 1: Kindergarten Early (TEKS K) — Letter sounds, rhymes, simple CVC
+        1: {
+          label: "Tier 1 • K Early",
+          letterSounds: [
+            { letter: "M", soundText: "mmm", word: "Moon", options: ["Moon", "Sun", "Cat", "Dog"] },
+            { letter: "S", soundText: "sss", word: "Sun", options: ["Sun", "Hat", "Bed", "Pig"] },
+            { letter: "B", soundText: "buh", word: "Ball", options: ["Ball", "Fish", "Leaf", "Cup"] },
+            { letter: "T", soundText: "tuh", word: "Top", options: ["Top", "Net", "Van", "Rug"] },
+            { letter: "P", soundText: "puh", word: "Pig", options: ["Pig", "Fox", "Log", "Jam"] },
+            { letter: "F", soundText: "fff", word: "Fish", options: ["Fish", "Car", "Box", "Bat"] }
+          ],
+          rhymes: [
+            { word: "cat", tiles: ["c", "at"], answer: "hat", options: ["hat", "dog", "sun", "pen"] },
+            { word: "bug", tiles: ["b", "ug"], answer: "rug", options: ["rug", "top", "sit", "pan"] },
+            { word: "hop", tiles: ["h", "op"], answer: "mop", options: ["mop", "bed", "fin", "cup"] },
+            { word: "pan", tiles: ["p", "an"], answer: "fan", options: ["fan", "big", "net", "log"] },
+            { word: "pig", tiles: ["p", "ig"], answer: "dig", options: ["dig", "hat", "sun", "red"] }
+          ],
+          cvc: [
+            { word: "dog", emoji: "🐶", tiles: ["d", "o", "g"], options: ["dog", "dig", "dot", "log"] },
+            { word: "sun", emoji: "☀️", tiles: ["s", "u", "n"], options: ["sun", "run", "sit", "fun"] },
+            { word: "hat", emoji: "🧢", tiles: ["h", "a", "t"], options: ["hat", "hot", "bat", "hit"] },
+            { word: "bed", emoji: "🛏️", tiles: ["b", "e", "d"], options: ["bed", "bad", "red", "fed"] },
+            { word: "cup", emoji: "🥤", tiles: ["c", "u", "p"], options: ["cup", "cap", "pup", "cut"] },
+            { word: "pig", emoji: "🐷", tiles: ["p", "i", "g"], options: ["pig", "peg", "big", "pin"] }
+          ]
+        },
+
+        // Tier 2: Kindergarten Advanced / 1st Grade — CCVC blends, sight words, vowels
+        2: {
+          label: "Tier 2 • K Adv / 1st",
+          blends: [
+            { word: "frog", emoji: "🐸", tiles: ["fr", "o", "g"], options: ["frog", "flag", "from", "fog"] },
+            { word: "star", emoji: "⭐", tiles: ["st", "ar"], options: ["star", "stir", "scar", "car"] },
+            { word: "clap", emoji: "👏", tiles: ["cl", "a", "p"], options: ["clap", "clip", "slap", "cap"] },
+            { word: "swim", emoji: "🏊", tiles: ["sw", "i", "m"], options: ["swim", "slim", "win", "spin"] },
+            { word: "sled", emoji: "🛷", tiles: ["sl", "e", "d"], options: ["sled", "slid", "bed", "said"] }
+          ],
+          sightWords: [
+            { word: "because", tiles: ["be", "cause"], sentence: "I smiled ___ we went to the park." },
+            { word: "where", tiles: ["wh", "ere"], sentence: "___ did you put my blue hat?" },
+            { word: "their", tiles: ["th", "eir"], sentence: "The kids rode ___ bikes today." },
+            { word: "could", tiles: ["c", "ould"], sentence: "___ you help me carry this box?" },
+            { word: "every", tiles: ["ev", "ery"], sentence: "We read a book ___ night." }
+          ],
+          vowelType: [
+            { word: "cake", answer: "Long A", tiles: ["c", "a", "ke"], options: ["Long A", "Short A"] },
+            { word: "hat", answer: "Short A", tiles: ["h", "a", "t"], options: ["Short A", "Long A"] },
+            { word: "kite", answer: "Long I", tiles: ["k", "i", "te"], options: ["Long I", "Short I"] },
+            { word: "fin", answer: "Short I", tiles: ["f", "i", "n"], options: ["Short I", "Long I"] },
+            { word: "rope", answer: "Long O", tiles: ["r", "o", "pe"], options: ["Long O", "Short O"] }
+          ]
+        },
+
+        // Tier 3: 2nd Grade — Digraphs, vowel teams, compound words, syllables
+        3: {
+          label: "Tier 3 • 2nd Grade",
+          digraphs: [
+            { word: "ship", emoji: "🚢", tiles: ["sh", "i", "p"], options: ["ship", "chip", "whip", "shop"] },
+            { word: "train", emoji: "🚂", tiles: ["tr", "ai", "n"], options: ["train", "rain", "trail", "chain"] },
+            { word: "whale", emoji: "🐋", tiles: ["wh", "a", "le"], options: ["whale", "while", "wheel", "tale"] },
+            { word: "peach", emoji: "🍑", tiles: ["p", "ea", "ch"], options: ["peach", "beach", "teach", "each"] },
+            { word: "cloud", emoji: "☁️", tiles: ["cl", "ou", "d"], options: ["cloud", "loud", "proud", "clown"] }
+          ],
+          compounds: [
+            { prompt: "sun + flower = ?", answer: "sunflower", tiles: ["sun", "flower"], options: ["sunflower", "sunny", "flowerpot", "sunshine"] },
+            { prompt: "rain + bow = ?", answer: "rainbow", tiles: ["rain", "bow"], options: ["rainbow", "raincoat", "raindrop", "snowbow"] },
+            { prompt: "cup + cake = ?", answer: "cupcake", tiles: ["cup", "cake"], options: ["cupcake", "pancake", "teacup", "cakewalk"] },
+            { prompt: "star + fish = ?", answer: "starfish", tiles: ["star", "fish"], options: ["starfish", "goldfish", "starlight", "jellyfish"] },
+            { prompt: "note + book = ?", answer: "notebook", tiles: ["note", "book"], options: ["notebook", "bookmark", "bookshelf", "notecard"] }
+          ],
+          syllables: [
+            { word: "butterfly", tiles: ["but", "ter", "fly"], count: 3, options: ["1 syllable", "2 syllables", "3 syllables", "4 syllables"] },
+            { word: "rocket", tiles: ["rock", "et"], count: 2, options: ["1 syllable", "2 syllables", "3 syllables", "4 syllables"] },
+            { word: "elephant", tiles: ["el", "e", "phant"], count: 3, options: ["1 syllable", "2 syllables", "3 syllables", "4 syllables"] },
+            { word: "pencil", tiles: ["pen", "cil"], count: 2, options: ["1 syllable", "2 syllables", "3 syllables", "4 syllables"] }
+          ]
+        },
+
+        // Tier 4: 2nd Advanced / 3rd Grade — Short passages & comprehension
+        4: {
+          label: "Tier 4 • 2nd Adv / 3rd",
+          passages: [
+            {
+              title: "The Busy Ant",
+              text: "An ant found a big crumb near the picnic blanket. It called three friends, and together they carried it safely back to their hill before it started to rain.",
+              question: "How did the ants move the crumb before the rain?",
+              answer: "They carried it together",
+              tiles: ["to", "geth", "er"],
+              options: [
+                "They carried it together",
+                "They left it on the blanket",
+                "They hid under a leaf",
+                "They ate it right away"
+              ]
+            },
+            {
+              title: "Mia's Telescope",
+              text: "Every Friday night, Mia sets up her telescope in the backyard. She loves counting craters on the Moon and spotting the bright belt of stars in Orion.",
+              question: "When does Mia use her telescope?",
+              answer: "Every Friday night",
+              tiles: ["Fri", "day", "night"],
+              options: [
+                "Every Friday night",
+                "Every Sunday morning",
+                "Only when it rains",
+                "During lunchtime at school"
+              ]
+            },
+            {
+              title: "The Clever Beaver",
+              text: "Beavers use their strong front teeth to cut down small trees. They stack branches and mud across a stream to build a pond where their home stays safe.",
+              question: "Why do beavers stack branches and mud?",
+              answer: "To build a pond for a safe home",
+              tiles: ["build", "a", "pond"],
+              options: [
+                "To build a pond for a safe home",
+                "To make a bridge for cars",
+                "To hide their extra shoes",
+                "To keep the trees from growing"
+              ]
+            }
+          ]
+        }
+      },
+
+      math: {
+        1: { label: "Tier 1 • K Early", description: "Subitizing, comparing, add/sub up to 5" },
+        2: { label: "Tier 2 • K Adv / 1st", description: "Ten-frames, add/sub up to 15" },
+        3: { label: "Tier 3 • 2nd Grade", description: "Place value, add/sub within 100, word problems" },
+        4: { label: "Tier 4 • 2nd Adv / 3rd", description: "Early multiplication arrays & missing numbers" }
+      }
+    };
+
+    /* =====================================================================
+       2. DEFAULT STATE & PERSISTENCE (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = "brightsprout_v1_data";
+    const BACKUP_KEY = "brightsprout_v1_backup";   // copy of the last good save, refreshed at each launch
+    const DAMAGED_KEY = "brightsprout_v1_damaged"; // unreadable data is parked here, never thrown away
+    const SCHEMA_VERSION = 2;
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function createDefaultProfile(id, name, avatar, startTier, trackLabel) {
+      return {
+        id,
+        name,
+        avatar,
+        trackLabel,
+        defaultTier: startTier, // where Reset Profile returns this child to
+        baselineDone: false,
+        stars: 0,
+        skills: {
+          reading: { tier: startTier, streakRight: 0, streakWrong: 0, totalRight: 0, totalAttempts: 0 },
+          math:    { tier: startTier, streakRight: 0, streakWrong: 0, totalRight: 0, totalAttempts: 0 }
+        },
+        dailySeconds: { [todayISO()]: 0 },
+        lastPlayed: null
+      };
+    }
+
+    function defaultProfiles() {
+      return [
+        createDefaultProfile("p1", "Kiddo 1", "🦁", 1, "Kindergarten Track"),
+        createDefaultProfile("p2", "Kiddo 2", "🚀", 3, "2nd Grade Track")
+      ];
+    }
+
+    const isObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+    const wholeNum = (x, fallback = 0) => (Number.isFinite(x) && x >= 0 ? Math.floor(x) : fallback);
+    const cleanText = (x, fallback, max) => (typeof x === "string" && x.trim() ? x.trim().slice(0, max) : fallback);
+
+    // Fills in anything missing or broken in one profile, using "base" for the defaults.
+    function repairProfile(raw, base) {
+      const p = isObj(raw) ? raw : {};
+      const fixSkill = (sk, def) => {
+        const k = isObj(sk) ? sk : {};
+        const attempts = wholeNum(k.totalAttempts);
+        return {
+          tier: Math.min(4, Math.max(1, wholeNum(k.tier, def.tier))),
+          streakRight: wholeNum(k.streakRight),
+          streakWrong: wholeNum(k.streakWrong),
+          totalRight: Math.min(attempts, wholeNum(k.totalRight)),
+          totalAttempts: attempts
+        };
+      };
+      const days = {};
+      if (isObj(p.dailySeconds)) {
+        Object.keys(p.dailySeconds).forEach(d => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d)) days[d] = wholeNum(p.dailySeconds[d]);
+        });
+      }
+      const skills = isObj(p.skills) ? p.skills : {};
+      return {
+        id: base.id,
+        name: cleanText(p.name, base.name, 24),
+        avatar: cleanText(p.avatar, base.avatar, 12),
+        trackLabel: cleanText(p.trackLabel, base.trackLabel, 40),
+        defaultTier: Math.min(4, Math.max(1, wholeNum(p.defaultTier, base.defaultTier))),
+        baselineDone: p.baselineDone === true,
+        stars: wholeNum(p.stars),
+        skills: {
+          reading: fixSkill(skills.reading, base.skills.reading),
+          math: fixSkill(skills.math, base.skills.math)
+        },
+        dailySeconds: days,
+        lastPlayed: typeof p.lastPlayed === "string" ? p.lastPlayed : null
+      };
+    }
+
+    // Returns a complete, safe state object, or null if this isn't BrightSprout data at all.
+    // Children missing from the data are taken from "fallbackProfiles".
+    function normalizeState(raw, fallbackProfiles) {
+      if (!isObj(raw) || !Array.isArray(raw.profiles)) return null;
+      const usable = raw.profiles.filter(p => isObj(p) && isObj(p.skills));
+      if (usable.length === 0) return null;
+      const fallbacks = fallbackProfiles || defaultProfiles();
+      const profiles = fallbacks.map((base, i) => {
+        const match = usable.find(p => p.id === base.id)
+          || (usable.some(p => fallbacks.some(b => b.id === p.id)) ? null : usable[i]);
+        return match ? repairProfile(match, base) : base;
+      });
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        muted: raw.muted === true,
+        lastBackup: typeof raw.lastBackup === "string" ? raw.lastBackup : null,
+        profiles
+      };
+    }
+
+    let storageOK = true;
+    let restoredFromBackup = false;
+
+    function readSaved(key) {
+      let raw = null;
+      try { raw = localStorage.getItem(key); } catch (err) { storageOK = false; return { raw: null, state: null }; }
+      if (!raw) return { raw: null, state: null };
+      try { return { raw, state: normalizeState(JSON.parse(raw)) }; } catch (err) { return { raw, state: null }; }
+    }
+
+    function loadAppState() {
+      const main = readSaved(STORAGE_KEY);
+      if (main.state) {
+        try { localStorage.setItem(BACKUP_KEY, JSON.stringify(main.state)); } catch (err) {}
+        return main.state;
+      }
+      if (main.raw) {
+        try { localStorage.setItem(DAMAGED_KEY, main.raw); } catch (err) {}
+      }
+      const backup = readSaved(BACKUP_KEY);
+      if (backup.state) {
+        restoredFromBackup = true;
+        return backup.state;
+      }
+      return { schemaVersion: SCHEMA_VERSION, muted: false, lastBackup: null, profiles: defaultProfiles() };
+    }
+
+    let appState = loadAppState();
+
+    function saveAppState() {
+      try {
+        const text = JSON.stringify(appState);
+        localStorage.setItem(STORAGE_KEY, text);
+        storageOK = localStorage.getItem(STORAGE_KEY) === text;
+      } catch (err) {
+        storageOK = false;
+        console.warn("Could not save to localStorage:", err);
+      }
+      updateStorageNotice();
+      return storageOK;
+    }
+
+    function updateStorageNotice() {
+      const footer = document.getElementById("app-footer");
+      if (!footer) return;
+      footer.textContent = storageOK
+        ? "BrightSprout Learning • Progress saves automatically on this device"
+        : "⚠️ Progress can't be saved right now. Ask a grown-up to check the Parents screen.";
+    }
+
+    /* =====================================================================
+       3. AUDIO: WEB SPEECH API & WEB AUDIO SYNTH
+       ===================================================================== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (audioCtx && audioCtx.state === "closed") audioCtx = null;
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      // After the iPad sleeps, Safari can report "interrupted" as well as "suspended".
+      if (audioCtx && audioCtx.state !== "running") {
+        const ctx = audioCtx;
+        ctx.resume().catch(() => {});
+        // Still stuck shortly after? Drop it, and the next tap builds a fresh one.
+        setTimeout(() => {
+          if (audioCtx === ctx && ctx.state !== "running") {
+            audioCtx = null;
+            try { ctx.close().catch(() => {}); } catch (e) {}
+          }
+        }, 500);
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (appState.muted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const gain = ctx.createGain();
+      gain.connect(ctx.destination);
+
+      if (type === "click") {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === "correct") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          g.gain.setValueAtTime(0.12, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.26);
+        });
+      } else if (type === "boop") {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.18);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+    }
+
+    let speechId = 0;
+    let speechUnlocked = false;
+    let currentUtterance = null; // keeping a reference stops Safari dropping it mid-sentence
+
+    function stopSpeech() {
+      speechId++;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    // iPad only allows speech after it has been started once by a tap.
+    // A silent phrase on the first tap means later, automatic speech is allowed too.
+    function unlockSpeech() {
+      if (speechUnlocked || appState.muted || !("speechSynthesis" in window)) return;
+      speechUnlocked = true;
+      try {
+        const silent = new SpeechSynthesisUtterance(" ");
+        silent.volume = 0;
+        window.speechSynthesis.speak(silent);
+      } catch (e) {}
+    }
+
+    function speakText(text, rate = 0.92) {
+      if (appState.muted || !("speechSynthesis" in window)) return;
+      const synth = window.speechSynthesis;
+      const id = ++speechId;
+      const say = () => {
+        if (id !== speechId || appState.muted) return;
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.rate = rate;
+          utter.pitch = 1.08;
+          currentUtterance = utter;
+          synth.speak(utter);
+        } catch (e) {
+          console.warn("Speech error:", e);
+        }
+      };
+      // Safari can swallow speech that follows a cancel too closely, so leave a small gap.
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+        setTimeout(say, 60);
+      } else {
+        say();
+      }
+    }
+
+    function toggleMute() {
+      appState.muted = !appState.muted;
+      if (appState.muted) stopSpeech();
+      saveAppState();
+      updateHeaderUI();
+      if (!appState.muted) playTone("click");
+    }
+
+    /* =====================================================================
+       4. SESSION TIMER
+       ===================================================================== */
+    let activeProfileId = null;
+    let currentView = "home"; // home | dashboard | baseline | results | practice | walkthrough
+    let sessionSeconds = 0;
+    let timerPaused = false;   // paused by hand with the ⏸️ button
+    let autoPaused = false;    // paused by the app: nobody has tapped for a while, or the app was left
+    let timerInterval = null;
+    let lastActivityMs = Date.now();
+    let tapEndedAutoPause = false;
+    const IDLE_LIMIT_MS = 2 * 60 * 1000; // pause after 2 minutes without a tap or key press
+
+    function updatePauseIcon() {
+      document.getElementById("btn-timer-pause").textContent = timerPaused || autoPaused ? "▶️" : "⏸️";
+    }
+
+    function autoPauseTimer() {
+      if (!timerInterval || autoPaused) return;
+      autoPaused = true;
+      updatePauseIcon();
+      saveAppState();
+    }
+
+    // Any tap or key press counts as activity and ends an automatic pause (never a manual one).
+    function noteActivity() {
+      lastActivityMs = Date.now();
+      tapEndedAutoPause = autoPaused && !timerPaused;
+      if (autoPaused) {
+        autoPaused = false;
+        updatePauseIcon();
+      }
+    }
+
+    function startSessionTimer() {
+      stopSessionTimer();
+      sessionSeconds = 0;
+      timerPaused = false;
+      autoPaused = false;
+      tapEndedAutoPause = false;
+      lastActivityMs = Date.now();
+      updatePauseIcon();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (Date.now() - lastActivityMs >= IDLE_LIMIT_MS) autoPauseTimer();
+        if (!timerPaused && !autoPaused && activeProfileId) {
+          sessionSeconds++;
+          const profile = getActiveProfile();
+          if (profile) {
+            const key = todayISO();
+            profile.dailySeconds[key] = (profile.dailySeconds[key] || 0) + 1;
+            if (sessionSeconds % 5 === 0) saveAppState();
+          }
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function stopSessionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function toggleTimerPause() {
+      playTone("click");
+      // If this same tap just woke the timer up, it means "resume", so don't pause it again
+      if (tapEndedAutoPause) {
+        tapEndedAutoPause = false;
+        return;
+      }
+      timerPaused = !timerPaused;
+      updatePauseIcon();
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timer-display");
+      const tot = document.getElementById("today-total-display");
+      if (el) el.textContent = formatMMSS(sessionSeconds);
+      const profile = getActiveProfile();
+      if (profile && tot) {
+        const totalSec = profile.dailySeconds[todayISO()] || 0;
+        tot.textContent = `${Math.floor(totalSec / 60)}m`;
+      }
+    }
+
+    /* =====================================================================
+       5. HELPERS
+       ===================================================================== */
+    function getActiveProfile() {
+      return appState.profiles.find(p => p.id === activeProfileId) || null;
+    }
+
+    function escapeHTML(text) {
+      return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeNumericOptions(answer, minVal = 0, count = 4) {
+      const set = new Set([answer]);
+      const offsets = [-3, -2, -1, 1, 2, 3, 10, -10];
+      let guard = 0;
+      while (set.size < count && guard < 40) {
+        guard++;
+        const cand = answer + pickRandom(offsets);
+        if (cand >= minVal && cand !== answer) set.add(cand);
+      }
+      for (let extra = 1; set.size < count; extra++) set.add(answer + extra);
+      return shuffle([...set]);
+    }
+
+    function launchConfetti() {
+      const colors = ["#3A86FF", "#2EC4B6", "#FFB703", "#FF6B6B", "#8338EC"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = `${15 + Math.random() * 70}%`;
+        el.style.top = `${15 + Math.random() * 20}%`;
+        el.style.background = pickRandom(colors);
+        el.style.animationDuration = `${0.7 + Math.random() * 0.6}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    function updateHeaderUI() {
+      document.getElementById("btn-mute").textContent = appState.muted ? "🔇" : "🔊";
+      const profile = getActiveProfile();
+      const badge = document.getElementById("active-profile-badge");
+      const timer = document.getElementById("timer-widget");
+      if (profile && currentView !== "home") {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        timer.classList.remove("hidden");
+        timer.classList.add("flex");
+        document.getElementById("badge-avatar").textContent = profile.avatar;
+        document.getElementById("badge-name").textContent = profile.name;
+        document.getElementById("badge-stars").textContent = profile.stars;
+        updateTimerDisplay();
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("flex");
+        timer.classList.add("hidden");
+        timer.classList.remove("flex");
+      }
+    }
+
+    /* =====================================================================
+       6. QUESTION GENERATORS (READING & MATH, TIERS 1–4)
+       ===================================================================== */
+    function generateReadingQuestion(tier) {
+      const t = Math.max(1, Math.min(4, tier));
+      const bank = CURRICULUM_BANK.reading[t];
+
+      if (t === 1) {
+        const mode = pickRandom(["letter", "rhyme", "cvc"]);
+        if (mode === "letter") {
+          const item = pickRandom(bank.letterSounds);
+          return {
+            subject: "reading",
+            tier: 1,
+            type: "letter",
+            prompt: `Which word starts with the letter ${item.letter} (${item.soundText})?`,
+            speak: `Which word starts with the letter ${item.letter}?`,
+            displayHTML: `<div class="text-6xl sm:text-7xl font-black text-sky-600 bg-sky-50 border-4 border-sky-200 rounded-3xl w-28 h-28 flex items-center justify-center mx-auto shadow-inner">${item.letter}</div>`,
+            options: shuffle(item.options),
+            answer: item.word,
+            walkthrough: {
+              kind: "reading",
+              word: item.word,
+              hint: `Listen to the first sound of ${item.word}. It starts with "${item.letter}".`,
+              tiles: [item.word[0], item.word.slice(1)]
+            }
+          };
+        }
+        if (mode === "rhyme") {
+          const item = pickRandom(bank.rhymes);
+          return {
+            subject: "reading",
+            tier: 1,
+            type: "rhyme",
+            prompt: `Which word rhymes with "${item.word}"?`,
+            speak: `Which word rhymes with ${item.word}?`,
+            displayHTML: `<div class="text-5xl font-black text-violet-700 bg-violet-50 border-4 border-violet-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
+            options: shuffle(item.options),
+            answer: item.answer,
+            walkthrough: {
+              kind: "reading",
+              word: item.answer,
+              hint: `Words that rhyme end with the same sound: "${item.tiles[1]}". Tap to blend ${item.answer}!`,
+              tiles: [item.answer[0], item.answer.slice(1)]
+            }
+          };
+        }
+        const item = pickRandom(bank.cvc);
+        return {
+          subject: "reading",
+          tier: 1,
+          type: "cvc",
+          prompt: `Tap the word that matches the picture!`,
+          speak: `Tap the word that matches the picture.`,
+          displayHTML: `<div class="text-7xl sm:text-8xl py-2">${item.emoji}</div>`,
+          options: shuffle(item.options),
+          answer: item.word,
+          walkthrough: {
+            kind: "reading",
+            word: item.word,
+            hint: `Let's sound out each letter for ${item.emoji}!`,
+            tiles: item.tiles
+          }
+        };
+      }
+
+      if (t === 2) {
+        const mode = pickRandom(["blend", "sight", "vowel"]);
+        if (mode === "blend") {
+          const item = pickRandom(bank.blends);
+          return {
+            subject: "reading",
+            tier: 2,
+            type: "blend",
+            prompt: `Which word matches the picture?`,
+            speak: `Which word matches the picture?`,
+            displayHTML: `<div class="text-7xl py-2">${item.emoji}</div>`,
+            options: shuffle(item.options),
+            answer: item.word,
+            walkthrough: {
+              kind: "reading",
+              word: item.word,
+              hint: `Tap each chunk to hear the blend, then blend the whole word!`,
+              tiles: item.tiles
+            }
+          };
+        }
+        if (mode === "sight") {
+          const item = pickRandom(bank.sightWords);
+          const distractors = bank.sightWords.filter(w => w.word !== item.word).map(w => w.word);
+          return {
+            subject: "reading",
+            tier: 2,
+            type: "sight",
+            prompt: `Fill in the missing sight word:`,
+            speak: item.sentence.replace("___", "blank"),
+            displayHTML: `<div class="text-2xl sm:text-3xl font-bold text-slate-700 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 leading-relaxed">"${item.sentence}"</div>`,
+            options: shuffle([item.word, ...shuffle(distractors).slice(0, 3)]),
+            answer: item.word,
+            walkthrough: {
+              kind: "reading",
+              word: item.word,
+              hint: `Break the sight word into parts. Tap each part to hear it!`,
+              tiles: item.tiles
+            }
+          };
+        }
+        const item = pickRandom(bank.vowelType);
+        return {
+          subject: "reading",
+          tier: 2,
+          type: "vowel",
+          prompt: `Does "${item.word}" have a Short or Long vowel sound?`,
+          speak: `Does ${item.word} have a short or long vowel sound?`,
+          displayHTML: `<div class="text-5xl font-black text-emerald-700 bg-emerald-50 border-4 border-emerald-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
+          options: shuffle(item.options),
+          answer: item.answer,
+          walkthrough: {
+            kind: "reading",
+            word: item.word,
+            hint: `Listen carefully to the vowel in the middle of "${item.word}". Silent "e" at the end makes the vowel say its name!`,
+            tiles: item.tiles
+          }
+        };
+      }
+
+      if (t === 3) {
+        const mode = pickRandom(["digraph", "compound", "syllable"]);
+        if (mode === "digraph") {
+          const item = pickRandom(bank.digraphs);
+          return {
+            subject: "reading",
+            tier: 3,
+            type: "digraph",
+            prompt: `Choose the right word for the picture:`,
+            speak: `Choose the right word for the picture.`,
+            displayHTML: `<div class="text-7xl py-2">${item.emoji}</div>`,
+            options: shuffle(item.options),
+            answer: item.word,
+            walkthrough: {
+              kind: "reading",
+              word: item.word,
+              hint: `Look at the team of letters working together! Tap each tile.`,
+              tiles: item.tiles
+            }
+          };
+        }
+        if (mode === "compound") {
+          const item = pickRandom(bank.compounds);
+          return {
+            subject: "reading",
+            tier: 3,
+            type: "compound",
+            prompt: `Put the two words together:`,
+            speak: `Put these two words together: ${item.tiles[0]} plus ${item.tiles[1]}.`,
+            displayHTML: `<div class="text-3xl sm:text-4xl font-black text-sky-700 bg-sky-50 border-2 border-sky-200 rounded-2xl px-6 py-4 inline-block">${item.prompt}</div>`,
+            options: shuffle(item.options),
+            answer: item.answer,
+            walkthrough: {
+              kind: "reading",
+              word: item.answer,
+              hint: `Tap the first word, then the second word, then blend them!`,
+              tiles: item.tiles
+            }
+          };
+        }
+        const item = pickRandom(bank.syllables);
+        return {
+          subject: "reading",
+          tier: 3,
+          type: "syllable",
+          prompt: `How many syllables (beats) are in this word?`,
+          speak: `How many syllables are in ${item.word}?`,
+          displayHTML: `<div class="text-5xl font-black text-violet-700 bg-violet-50 border-4 border-violet-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
+          options: item.options,
+          answer: `${item.count} syllables`,
+          walkthrough: {
+            kind: "reading",
+            word: item.word,
+            hint: `Clap or tap each syllable tile to count the beats!`,
+            tiles: item.tiles
+          }
+        };
+      }
+
+      // Tier 4: Reading Passage Comprehension
+      const item = pickRandom(bank.passages);
+      return {
+        subject: "reading",
+        tier: 4,
+        type: "passage",
+        prompt: `${item.title}`,
+        speak: `${item.title}. ${item.text} ${item.question}`,
+        displayHTML: `
+          <div class="text-left bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-base sm:text-lg leading-relaxed text-slate-800 font-semibold">
+            ${item.text}
+          </div>
+          <div class="mt-3 text-lg sm:text-xl font-extrabold text-sky-900">${item.question}</div>
+        `,
+        options: shuffle(item.options),
+        answer: item.answer,
+        walkthrough: {
+          kind: "reading",
+          word: item.answer,
+          hint: `Let's look back at the story clue! Tap the key word tiles, then read the answer.`,
+          tiles: item.tiles
+        }
+      };
+    }
+
+    function generateMathQuestion(tier) {
+      const t = Math.max(1, Math.min(4, tier));
+
+      if (t === 1) {
+        const mode = pickRandom(["count", "add5", "sub5"]);
+        if (mode === "count") {
+          const n = randInt(2, 9);
+          const emoji = pickRandom(["🍎", "⭐", "🐥", "🍓", "🎈"]);
+          return {
+            subject: "math",
+            tier: 1,
+            type: "count",
+            prompt: `How many ${emoji} do you see?`,
+            speak: `How many do you see? Count them carefully!`,
+            displayHTML: `<div class="text-4xl sm:text-5xl tracking-wider leading-relaxed bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 max-w-md mx-auto">${Array(n).fill(emoji).join(" ")}</div>`,
+            options: makeNumericOptions(n, 1, 4),
+            answer: n,
+            walkthrough: { kind: "count", a: n, emoji }
+          };
+        }
+        if (mode === "add5") {
+          const a = randInt(1, 3);
+          const b = randInt(1, 2);
+          const ans = a + b;
+          return {
+            subject: "math",
+            tier: 1,
+            type: "add5",
+            prompt: `What is ${a} + ${b}?`,
+            speak: `What is ${a} plus ${b}?`,
+            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
+            options: makeNumericOptions(ans, 1, 4),
+            answer: ans,
+            walkthrough: { kind: "add", a, b }
+          };
+        }
+        const a = randInt(3, 5);
+        const b = randInt(1, a - 1);
+        const ans = a - b;
+        return {
+          subject: "math",
+          tier: 1,
+          type: "sub5",
+          prompt: `What is ${a} - ${b}?`,
+          speak: `What is ${a} minus ${b}?`,
+          displayHTML: `<div class="text-5xl sm:text-6xl font-black text-coral-600" style="color:#E11D48;">${a} − ${b} = ?</div>`,
+          options: makeNumericOptions(ans, 0, 4),
+          answer: ans,
+          walkthrough: { kind: "sub", a, b }
+        };
+      }
+
+      if (t === 2) {
+        const mode = pickRandom(["make10", "add15", "sub10"]);
+        if (mode === "make10") {
+          const a = randInt(3, 9);
+          const need = 10 - a;
+          return {
+            subject: "math",
+            tier: 2,
+            type: "make10",
+            prompt: `How many more to make 10?`,
+            speak: `We have ${a} blue dots. How many more dots do we need to fill the ten-frame?`,
+            displayHTML: `
+              <div class="text-2xl font-extrabold text-sky-800 mb-2">${a} + ? = 10</div>
+              ${renderTenFrameHTML(a, need, true)}
+            `,
+            options: makeNumericOptions(need, 1, 4),
+            answer: need,
+            walkthrough: { kind: "make10", a, b: need }
+          };
+        }
+        if (mode === "add15") {
+          const a = randInt(6, 9);
+          const b = randInt(Math.max(3, 10 - a), 6); // always reaches 10, so "make 10" makes sense
+          const ans = a + b;
+          return {
+            subject: "math",
+            tier: 2,
+            type: "add15",
+            prompt: `Solve by making 10 first!`,
+            speak: `What is ${a} plus ${b}?`,
+            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
+            options: makeNumericOptions(ans, 5, 4),
+            answer: ans,
+            walkthrough: { kind: "make10add", a, b }
+          };
+        }
+        const a = randInt(7, 12);
+        const b = randInt(2, 5);
+        const ans = a - b;
+        return {
+          subject: "math",
+          tier: 2,
+          type: "sub10",
+          prompt: `What is ${a} − ${b}?`,
+          speak: `What is ${a} minus ${b}?`,
+          displayHTML: `<div class="text-5xl sm:text-6xl font-black text-rose-600">${a} − ${b} = ?</div>`,
+          options: makeNumericOptions(ans, 0, 4),
+          answer: ans,
+          walkthrough: { kind: "sub", a, b }
+        };
+      }
+
+      if (t === 3) {
+        const mode = pickRandom(["place", "add100", "word"]);
+        if (mode === "place") {
+          const base = randInt(12, 85);
+          const delta = pickRandom([10, -10]);
+          const ans = base + delta;
+          const label = delta > 0 ? "10 MORE than" : "10 LESS than";
+          return {
+            subject: "math",
+            tier: 3,
+            type: "place",
+            prompt: `What is ${label} ${base}?`,
+            speak: `What is ${label} ${base}?`,
+            displayHTML: `<div class="text-4xl sm:text-5xl font-black text-violet-700 bg-violet-50 border-2 border-violet-200 rounded-2xl px-6 py-4 inline-block">${base} ${delta > 0 ? "+ 10" : "− 10"} = ?</div>`,
+            options: makeNumericOptions(ans, 0, 4),
+            answer: ans,
+            walkthrough: { kind: "place", base, delta }
+          };
+        }
+        if (mode === "add100") {
+          const a = randInt(21, 58);
+          const b = randInt(12, 35);
+          const ans = a + b;
+          return {
+            subject: "math",
+            tier: 3,
+            type: "add100",
+            prompt: `Add the tens and ones:`,
+            speak: `What is ${a} plus ${b}?`,
+            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
+            options: makeNumericOptions(ans, 10, 4),
+            answer: ans,
+            walkthrough: { kind: "splitAdd", a, b }
+          };
+        }
+        const a = randInt(14, 30);
+        const b = randInt(5, 12);
+        const ans = a + b;
+        return {
+          subject: "math",
+          tier: 3,
+          type: "word",
+          prompt: `Story Problem`,
+          speak: `Maya has ${a} stickers. Her brother gives her ${b} more stickers. How many stickers does Maya have now?`,
+          displayHTML: `<div class="text-xl sm:text-2xl font-bold text-slate-700 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 leading-relaxed">Maya has <b>${a}</b> stickers. Her brother gives her <b>${b}</b> more. How many does she have now?</div>`,
+          options: makeNumericOptions(ans, 10, 4),
+          answer: ans,
+          walkthrough: { kind: "splitAdd", a, b }
+        };
+      }
+
+      // Tier 4: Early multiplication arrays & missing numbers
+      const mode = pickRandom(["array", "missing"]);
+      if (mode === "array") {
+        const rows = randInt(2, 5);
+        const cols = randInt(2, 5);
+        const ans = rows * cols;
+        let gridHTML = `<div class="inline-flex flex-col gap-2 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">`;
+        for (let r = 0; r < rows; r++) {
+          gridHTML += `<div class="flex gap-2 justify-center">` + Array(cols).fill(`<span class="text-2xl sm:text-3xl">⭐</span>`).join("") + `</div>`;
+        }
+        gridHTML += `</div>`;
+        return {
+          subject: "math",
+          tier: 4,
+          type: "array",
+          prompt: `${rows} rows of ${cols} stars. How many in all?`,
+          speak: `${rows} rows of ${cols} stars. What is ${rows} times ${cols}?`,
+          displayHTML: `
+            <div class="text-2xl font-extrabold text-sky-900 mb-2">${rows} × ${cols} = ?</div>
+            ${gridHTML}
+          `,
+          options: makeNumericOptions(ans, 2, 4),
+          answer: ans,
+          walkthrough: { kind: "array", rows, cols }
+        };
+      }
+
+      const target = randInt(20, 50);
+      const part = randInt(7, target - 6);
+      const ans = target - part;
+      return {
+        subject: "math",
+        tier: 4,
+        type: "missing",
+        prompt: `Find the missing number:`,
+        speak: `${part} plus what number equals ${target}?`,
+        displayHTML: `<div class="text-5xl font-black text-violet-700">${part} + <span class="inline-block border-b-4 border-violet-500 px-4">?</span> = ${target}</div>`,
+        options: makeNumericOptions(ans, 1, 4),
+        answer: ans,
+        walkthrough: { kind: "hops", from: part, to: target }
+      };
+    }
+
+    function renderTenFrameHTML(countA, countB = 0, useGhost = false) {
+      let cells = "";
+      for (let i = 0; i < 10; i++) {
+        let dot = "";
+        if (i < countA) dot = `<div class="dot-a"></div>`;
+        else if (i < countA + countB) dot = useGhost ? `<div class="dot-ghost"></div>` : `<div class="dot-b"></div>`;
+        cells += `<div class="ten-cell">${dot}</div>`;
+      }
+      return `<div class="ten-frame">${cells}</div>`;
+    }
+
+    /* =====================================================================
+       7. VIEW STATE & CONTROLLERS
+       ===================================================================== */
+    let activeSubject = "math"; // "reading" | "math"
+    let currentQuestion = null;
+    let baselineQueue = [];
+    let baselineIndex = 0;
+    let baselineResults = { reading: [], math: [] };
+    let feedbackLock = false;
+
+    /* Every screen change goes through enterScreen(). It releases the answer lock and stops speech.
+       Delayed actions must use later(), which drops them if the child has moved to another screen. */
+    let screenId = 0;
+
+    function enterScreen(view) {
+      screenId++;
+      feedbackLock = false;
+      currentView = view;
+      stopSpeech();
+      window.scrollTo(0, 0);
+    }
+
+    function later(fn, ms) {
+      const id = screenId;
+      setTimeout(() => { if (id === screenId) fn(); }, ms);
+    }
+
+    function goHome() {
+      playTone("click");
+      showHome();
+    }
+
+    function showHome() {
+      stopSessionTimer();
+      saveAppState();
+      activeProfileId = null;
+      enterScreen("home");
+      renderHome();
+    }
+
+    function selectProfile(id) {
+      playTone("click");
+      activeProfileId = id;
+      const profile = getActiveProfile();
+      profile.lastPlayed = todayISO();
+      saveAppState();
+      startSessionTimer();
+      if (!profile.baselineDone) {
+        startBaseline();
+      } else {
+        renderDashboard();
+      }
+    }
+
+    /* ---------------- HOME SCREEN ---------------- */
+    function renderHome() {
+      updateHeaderUI();
+      const main = document.getElementById("main-view");
+      main.innerHTML = `
+        <div class="text-center mb-6 animate-pop">
+          <div class="text-6xl animate-float mb-2">🌱</div>
+          <h1 class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">Who is learning today?</h1>
+          <p class="text-slate-500 font-semibold mt-1 text-base sm:text-lg">Pick your profile to save your stars and progress!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto w-full">
+          ${appState.profiles.map((p, idx) => {
+            const bg = idx === 0 ? "from-sky-400 to-blue-500 border-sky-200" : "from-emerald-400 to-teal-500 border-emerald-200";
+            const totalMins = Math.floor((p.dailySeconds[todayISO()] || 0) / 60);
+            return `
+              <button onclick="selectProfile('${p.id}')" class="tap-btn text-left bg-white rounded-3xl p-6 shadow-soft border-4 hover:border-amber-300 transition flex flex-col items-center text-center animate-pop" style="animation-delay:${idx * 0.08}s">
+                <div class="w-24 h-24 rounded-3xl bg-gradient-to-br ${bg} flex items-center justify-center text-5xl shadow-md mb-4">
+                  ${escapeHTML(p.avatar)}
+                </div>
+                <div class="text-2xl font-black text-slate-800">${escapeHTML(p.name)}</div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-slate-400 mt-1">${escapeHTML(p.trackLabel)}</div>
+                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">⭐ ${p.stars} stars</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">📚 T${p.skills.reading.tier}</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🔢 T${p.skills.math.tier}</span>
+                </div>
+                <div class="mt-3 text-xs font-bold text-slate-400">
+                  ${p.baselineDone ? `Today: ${totalMins} min` : "✨ Includes quick Baseline Check!"}
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    /* ---------------- PROFILE DASHBOARD ---------------- */
+    function renderDashboard() {
+      enterScreen("dashboard");
+      updateHeaderUI();
+      const profile = getActiveProfile();
+      const rTier = profile.skills.reading.tier;
+      const mTier = profile.skills.math.tier;
+
+      document.getElementById("main-view").innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-white text-center animate-pop max-w-2xl mx-auto w-full">
+          <div class="text-6xl mb-2">${escapeHTML(profile.avatar)}</div>
+          <h2 class="text-3xl font-black text-slate-800">Hi, ${escapeHTML(profile.name)}!</h2>
+          <p class="text-slate-500 font-semibold mt-1">What would you like to practice?</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
+            <button onclick="startPractice('reading')" class="tap-btn shadow-3d-blue bg-blue-500 hover:bg-blue-600 text-white rounded-3xl p-6 flex flex-col items-center justify-center gap-2">
+              <span class="text-5xl">📚</span>
+              <span class="text-2xl font-black">Reading</span>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Tier ${rTier} • ${CURRICULUM_BANK.reading[rTier].label.split("•")[1].trim()}</span>
+            </button>
+
+            <button onclick="startPractice('math')" class="tap-btn shadow-3d-green bg-teal-500 hover:bg-teal-600 text-white rounded-3xl p-6 flex flex-col items-center justify-center gap-2">
+              <span class="text-5xl">🔢</span>
+              <span class="text-2xl font-black">Math</span>
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Tier ${mTier} • ${CURRICULUM_BANK.math[mTier].label.split("•")[1].trim()}</span>
+            </button>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-bold text-slate-500">
+            <span class="bg-slate-100 px-3 py-1.5 rounded-xl">Reading streak: ${profile.skills.reading.streakRight} 🔥</span>
+            <span class="bg-slate-100 px-3 py-1.5 rounded-xl">Math streak: ${profile.skills.math.streakRight} 🔥</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- BASELINE QUIZ (8 QUESTIONS) ---------------- */
+    function startBaseline() {
+      baselineQueue = [
+        { subject: "reading", tier: 1 },
+        { subject: "reading", tier: 2 },
+        { subject: "reading", tier: 3 },
+        { subject: "reading", tier: 4 },
+        { subject: "math", tier: 1 },
+        { subject: "math", tier: 2 },
+        { subject: "math", tier: 3 },
+        { subject: "math", tier: 4 }
+      ];
+      baselineIndex = 0;
+      baselineResults = { reading: [], math: [] };
+      nextBaselineQuestion();
+    }
+
+    function nextBaselineQuestion() {
+      if (baselineIndex >= baselineQueue.length) {
+        finishBaseline();
+        return;
+      }
+      enterScreen("baseline");
+      const spec = baselineQueue[baselineIndex];
+      currentQuestion = spec.subject === "reading"
+        ? generateReadingQuestion(spec.tier)
+        : generateMathQuestion(spec.tier);
+      renderQuestionCard(true);
+    }
+
+    function finishBaseline() {
+      enterScreen("results");
+      const profile = getActiveProfile();
+      // Highest tier answered correctly (or default to 1)
+      const calcTier = (arr) => {
+        const right = arr.filter(x => x.correct).map(x => x.tier);
+        if (right.length === 0) return 1;
+        return Math.min(4, Math.max(...right));
+      };
+      profile.skills.reading.tier = calcTier(baselineResults.reading);
+      profile.skills.math.tier = calcTier(baselineResults.math);
+      profile.baselineDone = true;
+      profile.stars += 3;
+      saveAppState();
+      updateHeaderUI();
+      launchConfetti();
+      playTone("correct");
+
+      document.getElementById("main-view").innerHTML = `
+        <div class="bg-white rounded-3xl p-8 shadow-soft border-4 border-amber-200 text-center max-w-xl mx-auto animate-pop">
+          <div class="text-6xl mb-3">🎉</div>
+          <h2 class="text-3xl font-black text-slate-800">All Set, ${escapeHTML(profile.name)}!</h2>
+          <p class="text-slate-500 font-semibold mt-2">We found your perfect starting spots and gave you <b>3 bonus stars</b>!</p>
+          <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+              <div class="text-3xl">📚</div>
+              <div class="text-xs font-extrabold uppercase text-sky-600 mt-1">Reading Start</div>
+              <div class="text-2xl font-black text-sky-900">Tier ${profile.skills.reading.tier}</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+              <div class="text-3xl">🔢</div>
+              <div class="text-xs font-extrabold uppercase text-emerald-600 mt-1">Math Start</div>
+              <div class="text-2xl font-black text-emerald-900">Tier ${profile.skills.math.tier}</div>
+            </div>
+          </div>
+          <button onclick="renderDashboard()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-6 w-full">
+            Start Learning! 🚀
+          </button>
+        </div>
+      `;
+    }
+
+    /* ---------------- PRACTICE LOOP ---------------- */
+    function startPractice(subject) {
+      playTone("click");
+      activeSubject = subject;
+      nextPracticeQuestion();
+    }
+
+    function nextPracticeQuestion() {
+      enterScreen("practice");
+      const profile = getActiveProfile();
+      const tier = profile.skills[activeSubject].tier;
+      currentQuestion = activeSubject === "reading"
+        ? generateReadingQuestion(tier)
+        : generateMathQuestion(tier);
+      renderQuestionCard(false);
+    }
+
+    function renderQuestionCard(isBaseline) {
+      updateHeaderUI();
+      const q = currentQuestion;
+      const progressHeader = isBaseline
+        ? `<div class="mb-3 flex items-center justify-between text-sm font-extrabold text-amber-700 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2">
+             <span>✨ Quick Warm-Up Check</span>
+             <span>${baselineIndex + 1} / ${baselineQueue.length}</span>
+           </div>`
+        : `<div class="mb-3 flex items-center justify-between">
+             <button onclick="renderDashboard()" class="tap-btn px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" style="min-height:44px;">← Back</button>
+             <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold uppercase tracking-wide">
+               ${q.subject === "reading" ? "📚 Reading" : "🔢 Math"} • Tier ${q.tier}
+             </span>
+           </div>`;
+
+      document.getElementById("main-view").innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-soft border-4 border-white max-w-2xl mx-auto w-full animate-pop q-card">
+          ${progressHeader}
+
+          <!-- PROMPT + READ TO ME BUTTON -->
+          <div class="flex items-start justify-between gap-3 mb-5 q-prompt">
+            <h2 class="text-xl sm:text-2xl font-black text-slate-800 leading-snug text-left">${q.prompt}</h2>
+            <button onclick="speakText(currentQuestion.speak)" class="tap-btn shrink-0 px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm flex items-center gap-1.5 border border-amber-300" style="min-height:48px;">
+              <span>🔊</span>
+              <span class="hidden sm:inline">Read</span>
+            </button>
+          </div>
+
+          <!-- VISUAL DISPLAY -->
+          <div class="my-5 text-center q-display">
+            ${q.displayHTML}
+          </div>
+
+          <!-- FEEDBACK BANNER -->
+          <div id="feedback-banner" class="hidden mb-4 rounded-2xl p-3 text-center font-extrabold text-lg"></div>
+
+          <!-- OPTIONS GRID -->
+          <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-5 q-options ${q.subject === "math" ? "math-opts" : ""}">
+            ${q.options.map((opt, idx) => `
+              <button onclick="submitAnswer(${idx})" class="tap-btn shadow-3d-slate bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl px-4 py-4 text-xl sm:text-2xl font-extrabold text-slate-800">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitAnswer(optionIdx) {
+      if (feedbackLock) return;
+      feedbackLock = true;
+      const chosen = currentQuestion.options[optionIdx];
+      const isCorrect = String(chosen) === String(currentQuestion.answer);
+
+      if (currentView === "baseline") {
+        baselineResults[currentQuestion.subject].push({ tier: currentQuestion.tier, correct: isCorrect });
+        playTone(isCorrect ? "correct" : "click");
+        const banner = document.getElementById("feedback-banner");
+        banner.classList.remove("hidden");
+        banner.className = "mb-4 rounded-2xl p-3 text-center font-extrabold text-lg bg-sky-50 text-sky-800 border border-sky-200";
+        banner.textContent = "Got it! Moving to the next warm-up...";
+        later(() => {
+          baselineIndex++;
+          nextBaselineQuestion();
+        }, 650);
+        return;
+      }
+
+      // Adaptive Practice Mode
+      const profile = getActiveProfile();
+      const skill = profile.skills[currentQuestion.subject];
+      skill.totalAttempts++;
+
+      if (isCorrect) {
+        skill.totalRight++;
+        skill.streakRight++;
+        skill.streakWrong = 0;
+        profile.stars++;
+
+        let leveledUp = false;
+        if (skill.streakRight >= 3 && skill.tier < 4) {
+          skill.tier++;
+          skill.streakRight = 0;
+          leveledUp = true;
+        }
+        saveAppState();
+        updateHeaderUI();
+        playTone("correct");
+        launchConfetti();
+
+        const banner = document.getElementById("feedback-banner");
+        banner.classList.remove("hidden");
+        banner.className = "mb-4 rounded-2xl p-3 text-center font-extrabold text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-300";
+        banner.innerHTML = leveledUp
+          ? `🎉 Awesome! You leveled up to <b>Tier ${skill.tier}</b>!`
+          : `⭐ Great job! +1 star`;
+
+        later(() => nextPracticeQuestion(), leveledUp ? 1700 : 1050);
+      } else {
+        skill.streakWrong++;
+        skill.streakRight = 0;
+        if (skill.streakWrong >= 2 && skill.tier > 1) {
+          skill.tier--;
+          skill.streakWrong = 0;
+        }
+        saveAppState();
+        playTone("boop");
+        // Launch interactive step-by-step scaffolding!
+        later(() => renderWalkthrough(currentQuestion), 350);
+      }
+    }
+
+    /* =====================================================================
+       8. INTERACTIVE STEP-BY-STEP SCAFFOLDING (MISTAKE WALKTHROUGHS)
+       ===================================================================== */
+    let wtTappedCount = 0;
+
+    function renderWalkthrough(q) {
+      enterScreen("walkthrough");
+      wtTappedCount = 0;
+      const w = q.walkthrough;
+      const main = document.getElementById("main-view");
+
+      // READING WALKTHROUGH: Clickable phoneme/syllable tiles
+      if (w.kind === "reading") {
+        speakText("Let's break it down together! Tap each tile to hear the sound.");
+        main.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-amber-300 max-w-2xl mx-auto w-full animate-pop text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase mb-3">
+              Let's Solve It Together!
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 mb-2">Tap each tile to sound it out:</h2>
+            <p class="text-slate-500 font-semibold mb-6">${w.hint}</p>
+
+            <div class="flex flex-wrap justify-center gap-3 my-6">
+              ${w.tiles.map((tile, i) => `
+                <button id="wt-tile-${i}" onclick="tapPhonemeTile(${i}, '${tile.replace(/'/g, "\\'")}', ${w.tiles.length})" class="phoneme-tile">
+                  ${tile}
+                </button>
+              `).join("")}
+            </div>
+
+            <button id="btn-blend-it" onclick="blendAndFinish('${w.word.replace(/'/g, "\\'")}')" class="tap-btn shadow-3d-amber bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-xl rounded-2xl px-8 py-4 mt-4 w-full sm:w-auto">
+              🔊 Blend it! Say "${w.word}"
+            </button>
+
+            <div class="mt-4">
+              <button onclick="returnToPractice()" class="tap-btn text-slate-500 font-bold text-sm underline" style="min-height:40px;">
+                Got it! Try the next question →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // MATH WALKTHROUGH: hands-on helpers (count, add, make 10, number-line hops)
+      if (["count", "add", "make10", "make10add", "hops"].includes(w.kind)) {
+        startMathHelper(w);
+        return;
+      }
+
+      // MATH WALKTHROUGH: Visual subtraction crossing-out
+      if (w.kind === "sub") {
+        speakText(`We start with ${w.a} dots and take away ${w.b}. Count the dots left!`);
+        const dots = Array.from({ length: w.a }, (_, i) => {
+          const crossed = i >= w.a - w.b;
+          return `<div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black border-2 ${crossed ? "bg-rose-100 border-rose-300 text-rose-500 line-through opacity-60" : "bg-sky-100 border-sky-300 text-sky-700"}">${crossed ? "✖" : "●"}</div>`;
+        }).join("");
+        main.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-rose-200 max-w-2xl mx-auto w-full animate-pop text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold uppercase mb-3">
+              Step-by-Step Helper
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 mb-2">${w.a} take away ${w.b}</h2>
+            <p class="text-slate-500 font-semibold mb-4">We crossed out ${w.b}. Count the blue dots left!</p>
+            <div class="flex flex-wrap justify-center gap-2.5 my-5 max-w-md mx-auto">${dots}</div>
+            <div class="text-2xl font-black text-sky-700 mb-4">${w.a} − ${w.b} = ${w.a - w.b}</div>
+            <button onclick="returnToPractice()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4">
+              Got it! Next Question →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // MATH WALKTHROUGH: Place value / Split add / Multiplication arrays
+      let bodyHTML = "";
+      if (w.kind === "place") {
+        const tens = Math.floor(w.base / 10);
+        const ones = w.base % 10;
+        bodyHTML = `
+          <p class="text-lg font-bold text-slate-600 mb-4">${w.base} has <b>${tens} tens</b> and <b>${ones} ones</b>.</p>
+          <p class="text-lg font-bold text-violet-700 mb-4">Changing by ${w.delta > 0 ? "+10 adds 1 ten" : "−10 removes 1 ten"} → <b>${w.base + w.delta}</b>!</p>
+        `;
+      } else if (w.kind === "splitAdd") {
+        const aT = Math.floor(w.a / 10) * 10, aO = w.a % 10;
+        const bT = Math.floor(w.b / 10) * 10, bO = w.b % 10;
+        bodyHTML = `
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-lg font-bold text-slate-700 space-y-2 my-4">
+            <div>1️⃣ Tens: ${aT} + ${bT} = <b>${aT + bT}</b></div>
+            <div>2️⃣ Ones: ${aO} + ${bO} = <b>${aO + bO}</b></div>
+            <div class="text-xl text-sky-800 pt-2 border-t border-sky-200">Total: ${aT + bT} + ${aO + bO} = <b>${w.a + w.b}</b></div>
+          </div>
+        `;
+      } else if (w.kind === "array") {
+        bodyHTML = `
+          <p class="text-lg font-bold text-slate-600 mb-3">Count by <b>${w.cols}s</b>, ${w.rows} times:</p>
+          <div class="text-2xl font-black text-sky-700 bg-sky-50 rounded-2xl p-4 my-3">
+            ${Array.from({ length: w.rows }, (_, i) => (i + 1) * w.cols).join(" → ")}
+          </div>
+        `;
+      } else {
+        bodyHTML = `<div class="text-2xl font-black text-sky-700 my-4">Answer: ${q.answer}</div>`;
+      }
+
+      main.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-sky-300 max-w-2xl mx-auto w-full animate-pop text-center">
+          <div class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold uppercase mb-3">
+            Step-by-Step Helper
+          </div>
+          <h2 class="text-2xl font-black text-slate-800 mb-2">Let's break it into smaller steps!</h2>
+          ${bodyHTML}
+          <button onclick="returnToPractice()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-2">
+            Got it! Next Question →
+          </button>
+        </div>
+      `;
+    }
+
+    function tapPhonemeTile(idx, sound, total) {
+      playTone("click");
+      speakText(sound, 0.85);
+      const el = document.getElementById(`wt-tile-${idx}`);
+      if (el) el.classList.add("tapped");
+      wtTappedCount++;
+    }
+
+    function blendAndFinish(word) {
+      playTone("correct");
+      speakText(word, 0.9);
+      const btn = document.getElementById("btn-blend-it");
+      if (btn) {
+        btn.textContent = `🌟 Awesome! "${word}"`;
+        btn.className = "tap-btn bg-emerald-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-4 w-full sm:w-auto";
+      }
+      // Long answers get enough time to be read out before moving on
+      later(() => returnToPractice(), Math.max(1300, 600 + word.length * 75));
+    }
+
+    /* ---------------- HANDS-ON MATH HELPERS ----------------
+       kind "count"     tap each picture to count it
+       kind "add"       tap to add the second group, then count every dot
+       kind "make10"    tap the empty spots to fill the ten-frame
+       kind "make10add" move dots across to fill a ten, then add what is left
+       kind "hops"      hop along a number line, then add up the hops            */
+    let helper = null;
+
+    function startMathHelper(w) {
+      helper = { ...w, step: "", done: false, filled: new Set(), counted: [], moved: new Set(), hop: 0, hint: "", options: [] };
+      if (w.kind === "count") {
+        helper.step = "count";
+        speakText("Let's count together! Tap each one.");
+      } else if (w.kind === "add") {
+        helper.step = "fill";
+        speakText(`Here ${w.a === 1 ? "is 1 blue dot" : `are ${w.a} blue dots`}. Tap to add ${w.b} more!`);
+      } else if (w.kind === "make10") {
+        helper.step = "fill";
+        speakText(`We have ${w.a} dots. Tap the empty spots to fill the ten-frame!`);
+      } else if (w.kind === "make10add") {
+        helper.step = "move";
+        speakText(`Let's make 10 first! Tap the yellow dots to move them up until the blue frame is full.`);
+      } else {
+        helper.step = "hop";
+        helper.stops = numberLineStops(w.from, w.to);
+        speakText(`Start at ${w.from}. Let's hop to ${w.to}! Tap the hop button.`);
+      }
+      document.getElementById("main-view").innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-sky-300 max-w-2xl mx-auto w-full animate-pop text-center q-card">
+          <div class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold uppercase mb-3">
+            Let's Solve It Together!
+          </div>
+          <div id="helper-area"></div>
+        </div>
+      `;
+      drawHelper();
+    }
+
+    // Friendly stops for "17 to 42": up to the next ten, across the tens, then the ones.
+    function numberLineStops(from, to) {
+      const stops = [from];
+      const nextTen = Math.ceil(from / 10) * 10;
+      const lastTen = Math.floor(to / 10) * 10;
+      if (nextTen > from && nextTen < to) stops.push(nextTen);
+      if (lastTen > stops[stops.length - 1] && lastTen < to) stops.push(lastTen);
+      stops.push(to);
+      return stops;
+    }
+
+    function helperTitle(text) {
+      return `<h2 class="text-2xl font-black text-slate-800 mb-4">${text}</h2>`;
+    }
+
+    function helperFinish(text) {
+      return `
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mt-5">
+          <div class="text-2xl font-black text-emerald-800">✅ ${text}</div>
+          <button onclick="returnToPractice()" class="tap-btn shadow-3d-green bg-teal-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-4">
+            Got it! Next Question →
+          </button>
+        </div>`;
+    }
+
+    function helperChoices(question) {
+      return `
+        <p class="text-xl font-extrabold text-slate-700 mt-5 mb-3">${question}</p>
+        <div class="flex justify-center gap-3 flex-wrap">
+          ${helper.options.map(n => `
+            <button onclick="helperAnswer(${n})" class="tap-btn shadow-3d-slate bg-slate-50 border-2 border-slate-200 rounded-2xl px-7 py-3 text-2xl font-black">${n}</button>
+          `).join("")}
+        </div>
+        <p class="text-base font-bold text-amber-700 mt-3">${helper.hint}</p>`;
+    }
+
+    function drawHelper() {
+      const area = document.getElementById("helper-area");
+      const h = helper;
+      const cell = (inner, tap, extra = "") => tap
+        ? `<button class="ten-cell ${extra}" onclick="${tap}">${inner}</button>`
+        : `<div class="ten-cell ${extra}">${inner}</div>`;
+      const frame = (cells, cls = "") => `<div class="ten-frame ${cls}">${cells.join("")}</div>`;
+      const ten = [...Array(10).keys()];
+
+      if (h.kind === "count" || h.kind === "add" || h.kind === "make10") {
+        const total = h.kind === "count" ? h.a : h.kind === "add" ? h.a + h.b : 10;
+        const cells = ten.map(i => {
+          if (i >= total) return cell("");
+          if (h.step === "fill") {
+            if (i < h.a) return cell(`<div class="dot-a"></div>`);
+            return h.filled.has(i)
+              ? cell(`<div class="dot-b"></div>`)
+              : cell(`<div class="dot-ghost">+</div>`, `helperFill(${i})`);
+          }
+          const look = h.kind === "count" ? `<div class="dot-emoji">${h.emoji}</div>` : `<div class="${i < h.a ? "dot-a" : "dot-b"}"></div>`;
+          if (h.step !== "count") return cell(look);
+          const order = h.counted.indexOf(i);
+          return order >= 0
+            ? cell(`<span class="count-num">${order + 1}</span>`, "", "counted")
+            : cell(look, `helperCount(${i})`);
+        });
+        let title, end = "";
+        if (h.kind === "count") {
+          title = h.done ? "You counted them all!" : `Tap each ${h.emoji} to count it!`;
+          if (h.done) end = helperFinish(`There are ${h.a}!`);
+        } else if (h.kind === "add") {
+          title = h.step === "fill"
+            ? `${h.a} blue. Tap ${h.b === 1 ? "the + to add 1 more" : `each + to add ${h.b} more`}!`
+            : h.done ? "You counted them all!" : "Now tap every dot to count them all!";
+          if (h.done) end = helperFinish(`${h.a} + ${h.b} = ${h.a + h.b}`);
+        } else {
+          title = h.done ? `You added ${h.b}. The frame is full!` : `${h.a} blue. Tap each + to fill the frame!`;
+          if (h.done) end = helperFinish(`${h.a} + ${h.b} = 10`);
+        }
+        area.innerHTML = helperTitle(title) + frame(cells, "big") + end;
+        return;
+      }
+
+      if (h.kind === "make10add") {
+        const movedCount = h.moved.size;
+        const left = h.b - movedCount;
+        const top = ten.map(i => i < h.a ? cell(`<div class="dot-a"></div>`) : i < h.a + movedCount ? cell(`<div class="dot-b"></div>`) : cell(""));
+        const bottom = ten.map(i => i < h.b && !h.moved.has(i) ? cell(`<div class="dot-b"></div>`, h.step === "move" ? `helperMove(${i})` : "") : cell(""));
+        let end = "";
+        if (h.done) end = helperFinish(left > 0 ? `10 + ${left} = ${h.a + h.b}, so ${h.a} + ${h.b} = ${h.a + h.b}` : `${h.a} + ${h.b} = 10`);
+        else if (h.step === "ask") end = helperChoices(`10 and ${left} more. How many altogether?`);
+        area.innerHTML = helperTitle(h.step === "move" ? `${h.a} + ${h.b}: tap yellow dots to fill the blue frame!` : "You made 10!")
+          + `<div class="frame-pair">${frame(top)}${frame(bottom)}</div>` + end;
+        return;
+      }
+
+      // Number-line hops
+      const hops = h.stops.slice(1).map((n, i) => n - h.stops[i]);
+      let end = "";
+      if (h.done) end = helperFinish(`${h.from} + ${h.to - h.from} = ${h.to}`);
+      else if (h.step === "ask") end = helperChoices(`Add up the hops: ${hops.join(" + ")} = ?`);
+      else end = `
+        <button onclick="helperHop()" class="tap-btn shadow-3d-amber bg-amber-400 text-amber-950 font-black text-xl rounded-2xl px-8 py-4 mt-4">
+          🐸 Hop to ${h.stops[h.hop + 1]}!
+        </button>`;
+      area.innerHTML = helperTitle(`${h.from} + ? = ${h.to}`) + numberLineSVG(h.stops, h.hop) + end;
+    }
+
+    function numberLineSVG(stops, hopsDone) {
+      const W = 560, y = 112, x0 = 50, gap = (W - 100) / (stops.length - 1);
+      const x = i => x0 + i * gap;
+      let out = `<line x1="16" y1="${y}" x2="${W - 16}" y2="${y}" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>`;
+      stops.forEach((n, i) => {
+        const reached = i <= hopsDone;
+        const goal = i === stops.length - 1;
+        if (i > 0 && reached) {
+          const mid = (x(i - 1) + x(i)) / 2;
+          out += `<path d="M ${x(i - 1)} ${y - 10} Q ${mid} ${y - 100} ${x(i)} ${y - 10}" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+            <text x="${mid}" y="${y - 66}" text-anchor="middle" font-size="26" font-weight="900" fill="#047857">+${n - stops[i - 1]}</text>`;
+        }
+        if (reached || goal) {
+          out += `<circle cx="${x(i)}" cy="${y}" r="9" fill="${reached ? "#3A86FF" : "#CBD5E1"}"/>
+            <text x="${x(i)}" y="${y + 40}" text-anchor="middle" font-size="28" font-weight="900" fill="${reached ? "#1E3A8A" : "#64748B"}">${n}</text>`;
+        }
+      });
+      return `<svg viewBox="0 0 ${W} 162" class="w-full max-w-xl mx-auto" role="img" aria-label="Number line from ${stops[0]} to ${stops[stops.length - 1]}">${out}</svg>`;
+    }
+
+    function helperFill(i) {
+      if (helper.step !== "fill" || helper.filled.has(i)) return;
+      helper.filled.add(i);
+      playTone("click");
+      const n = helper.filled.size;
+      if (n < helper.b) {
+        speakText(String(n));
+      } else if (helper.kind === "add") {
+        helper.step = "count";
+        speakText(`${n}! Now tap every dot to count them all.`);
+      } else {
+        helper.step = "end";
+        helper.done = true;
+        playTone("correct");
+        speakText(`${n}! ${helper.a} plus ${helper.b} makes 10!`);
+      }
+      drawHelper();
+    }
+
+    function helperCount(i) {
+      if (helper.step !== "count" || helper.counted.includes(i)) return;
+      helper.counted.push(i);
+      const n = helper.counted.length;
+      const total = helper.kind === "count" ? helper.a : helper.a + helper.b;
+      if (n < total) {
+        playTone("click");
+        speakText(String(n));
+      } else {
+        helper.done = true;
+        playTone("correct");
+        speakText(helper.kind === "count" ? `${n}! There are ${n}!` : `${n}! ${helper.a} plus ${helper.b} equals ${n}!`);
+      }
+      drawHelper();
+    }
+
+    function helperMove(i) {
+      if (helper.step !== "move" || helper.moved.has(i)) return;
+      helper.moved.add(i);
+      playTone("click");
+      const inFrame = helper.a + helper.moved.size;
+      const left = helper.b - helper.moved.size;
+      if (inFrame < 10) {
+        speakText(String(inFrame));
+      } else if (left > 0) {
+        helper.step = "ask";
+        helper.options = makeNumericOptions(helper.a + helper.b, 10, 3);
+        speakText(`10! The frame is full. 10 and ${left} more. How many altogether?`);
+      } else {
+        helper.step = "end";
+        helper.done = true;
+        playTone("correct");
+        speakText(`10! ${helper.a} plus ${helper.b} equals 10!`);
+      }
+      drawHelper();
+    }
+
+    function helperHop() {
+      const h = helper;
+      if (h.step !== "hop") return;
+      h.hop++;
+      const size = h.stops[h.hop] - h.stops[h.hop - 1];
+      playTone("click");
+      if (h.hop < h.stops.length - 1) {
+        speakText(`Plus ${size}. Now we're at ${h.stops[h.hop]}.`);
+      } else if (h.stops.length > 2) {
+        h.step = "ask";
+        h.options = makeNumericOptions(h.to - h.from, 1, 3);
+        speakText(`Plus ${size}. We made it to ${h.to}! Now add up the hops.`);
+      } else {
+        h.step = "end";
+        h.done = true;
+        playTone("correct");
+        speakText(`Plus ${size}. ${h.from} plus ${size} equals ${h.to}!`);
+      }
+      drawHelper();
+    }
+
+    function helperAnswer(picked) {
+      const h = helper;
+      if (h.step !== "ask") return;
+      const answer = h.kind === "hops" ? h.to - h.from : h.a + h.b;
+      if (picked === answer) {
+        h.step = "end";
+        h.done = true;
+        playTone("correct");
+        speakText(h.kind === "hops" ? `Yes! ${h.from} plus ${answer} equals ${h.to}!` : `Yes! ${h.a} plus ${h.b} equals ${answer}!`);
+      } else {
+        playTone("boop");
+        if (h.kind === "hops") {
+          const hops = h.stops.slice(1).map((n, i) => n - h.stops[i]);
+          h.hint = hops.length > 2
+            ? `${hops[0]} + ${hops[1]} = ${hops[0] + hops[1]}. Now add ${hops[2]} more.`
+            : `Start at ${Math.max(...hops)} and count on ${Math.min(...hops)} more.`;
+        } else {
+          h.hint = "Start at 10, then count on the leftover yellow dots.";
+        }
+        speakText(h.hint.replace(/\+/g, "plus").replace(/=/g, "equals"));
+      }
+      drawHelper();
+    }
+
+    function returnToPractice() {
+      playTone("click");
+      nextPracticeQuestion();
+    }
+
+    /* =====================================================================
+       9. PARENT GATE & DASHBOARD MODAL
+       ===================================================================== */
+    function openParentGate() {
+      playTone("click");
+      const a = randInt(6, 9), b = randInt(6, 9);
+      const ans = a * b;
+      const overlay = document.getElementById("modal-overlay");
+      overlay.classList.remove("hidden");
+      document.getElementById("modal-content").innerHTML = `
+        <div class="text-center">
+          <div class="text-4xl mb-2">🔒</div>
+          <h3 class="text-2xl font-black text-slate-800">Parent Check</h3>
+          <p class="text-slate-500 font-semibold mt-1">Solve to open Parent Settings:</p>
+          <div class="text-4xl font-black text-violet-700 my-4">${a} × ${b} = ?</div>
+          <input id="parent-gate-input" type="number" inputmode="numeric" placeholder="Answer" class="w-36 text-center text-2xl font-black border-2 border-slate-300 rounded-2xl px-4 py-3 focus:outline-none focus:border-violet-500" />
+          <div id="gate-err" class="text-rose-500 font-bold text-sm mt-2 h-5"></div>
+          <div class="flex gap-3 justify-center mt-4">
+            <button onclick="closeModal()" class="tap-btn px-6 py-3 rounded-2xl bg-slate-100 font-bold text-slate-700">Cancel</button>
+            <button onclick="verifyParentGate(${ans})" class="tap-btn px-6 py-3 rounded-2xl bg-violet-600 text-white font-black">Unlock</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function verifyParentGate(expected) {
+      const val = parseInt(document.getElementById("parent-gate-input").value, 10);
+      if (val === expected) {
+        playTone("correct");
+        renderParentDashboard();
+      } else {
+        playTone("boop");
+        document.getElementById("gate-err").textContent = "Not quite — try again!";
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.add("hidden");
+    }
+
+    function renderParentDashboard() {
+      const cards = appState.profiles.map((p, idx) => {
+        const r = p.skills.reading;
+        const m = p.skills.math;
+        const rAcc = r.totalAttempts ? Math.round((r.totalRight / r.totalAttempts) * 100) : 0;
+        const mAcc = m.totalAttempts ? Math.round((m.totalRight / m.totalAttempts) * 100) : 0;
+        const todayMins = Math.floor((p.dailySeconds[todayISO()] || 0) / 60);
+        return `
+          <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${escapeHTML(p.avatar)}</span>
+                <input type="text" value="${escapeHTML(p.name)}" maxlength="24" onchange="renameProfile('${p.id}', this.value)" class="font-black text-lg bg-white border border-slate-300 rounded-xl px-3 py-1 w-36" />
+              </div>
+              <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Today: ${todayMins}m</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-sm font-bold text-slate-700 mb-3">
+              <div class="bg-white rounded-xl p-2 border border-slate-200">
+                📚 Reading: <b>Tier ${r.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${rAcc}% (${r.totalRight}/${r.totalAttempts})</span>
+              </div>
+              <div class="bg-white rounded-xl p-2 border border-slate-200">
+                🔢 Math: <b>Tier ${m.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${mAcc}% (${m.totalRight}/${m.totalAttempts})</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="triggerRetakeBaseline('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retake Baseline</button>
+              <button onclick="resetProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 font-bold text-xs">Reset Profile</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modal-content").innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-2xl font-black text-slate-800">👨‍👩‍👧 Parent Dashboard</h3>
+          <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+        </div>
+        ${cards}
+        ${storageStatusHTML()}
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200">
+          <button onclick="exportProgressJSON()" class="tap-btn px-4 py-2 rounded-xl bg-sky-100 text-sky-900 font-bold text-sm" style="min-height:44px;">⬇️ Save a backup</button>
+          <label class="tap-btn px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm flex items-center cursor-pointer" style="min-height:44px;">
+            ⬆️ Restore a backup
+            <input type="file" accept=".json,application/json" onchange="importProgressJSON(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="parent-toast" class="text-xs font-bold text-emerald-700 mt-2" style="min-height:1rem;"></div>
+      `;
+    }
+
+    function storageStatusHTML() {
+      saveAppState(); // a real write-and-read-back test
+      const last = appState.lastBackup ? new Date(appState.lastBackup) : null;
+      const lastText = last && !isNaN(last) ? last.toLocaleDateString() : "never";
+      const lines = [];
+      lines.push(storageOK
+        ? "✅ Saving is working."
+        : "⚠️ Saving is NOT working. Check that Safari isn't in Private Browsing and that the iPad has free space.");
+      if (restoredFromBackup) lines.push("ℹ️ The last save was damaged, so an earlier copy was restored.");
+      if (window.navigator.standalone === false) lines.push("👉 You're in Safari. Open BrightSprout from its Home Screen icon so progress stays in one place.");
+      lines.push(`Last backup: ${lastText}`);
+      const tone = storageOK ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900";
+      return `<div class="border-2 rounded-2xl p-3 mb-4 text-sm font-bold space-y-1 ${tone}">${lines.map(l => `<div>${l}</div>`).join("")}</div>`;
+    }
+
+    function parentToast(text) {
+      const el = document.getElementById("parent-toast");
+      if (el) el.textContent = text;
+    }
+
+    function renameProfile(id, newName) {
+      const p = appState.profiles.find(x => x.id === id);
+      if (p && newName.trim()) {
+        p.name = newName.trim().slice(0, 24);
+        saveAppState();
+        if (currentView === "home") renderHome();
+        else updateHeaderUI();
+      }
+    }
+
+    function triggerRetakeBaseline(id) {
+      activeProfileId = id;
+      const p = getActiveProfile();
+      p.baselineDone = false;
+      saveAppState();
+      closeModal();
+      startSessionTimer();
+      startBaseline();
+    }
+
+    function resetProfile(id) {
+      const idx = appState.profiles.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const old = appState.profiles[idx];
+      appState.profiles[idx] = createDefaultProfile(old.id, old.name, old.avatar, old.defaultTier, old.trackLabel);
+      saveAppState();
+      // If this child was mid-session, leave the old question behind
+      if (id === activeProfileId) showHome();
+      else if (currentView === "home") renderHome();
+      renderParentDashboard();
+    }
+
+    async function exportProgressJSON() {
+      const stamp = new Date().toISOString();
+      const text = JSON.stringify({ ...appState, lastBackup: stamp }, null, 2);
+      const fileName = `brightsprout-progress-${todayISO()}.json`;
+      const markDone = () => {
+        appState.lastBackup = stamp;
+        saveAppState();
+        renderParentDashboard();
+        parentToast("Backup saved!");
+      };
+      // On iPad the share sheet ("Save to Files") is more dependable than a download.
+      try {
+        const file = new File([text], fileName, { type: "application/json" });
+        if (window.navigator.standalone !== undefined && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          markDone();
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          parentToast("Backup cancelled.");
+          return;
+        }
+      }
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      markDone();
+    }
+
+    function importProgressJSON(event) {
+      const input = event.target;
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => parentToast("That file couldn't be read. Nothing was changed.");
+      reader.onload = (e) => {
+        input.value = ""; // allows choosing the same file again
+        let next = null;
+        try { next = normalizeState(JSON.parse(e.target.result), appState.profiles); } catch (err) {}
+        if (!next) {
+          parentToast("That isn't a BrightSprout backup. Nothing was changed.");
+          return;
+        }
+        try { localStorage.setItem(BACKUP_KEY, JSON.stringify(appState)); } catch (err) {}
+        appState = next;
+        showHome();
+        renderParentDashboard();
+        parentToast("Backup restored!");
+      };
+      reader.readAsText(file);
+    }
+
+    /* =====================================================================
+       10. INITIALIZE APP
+       ===================================================================== */
+    // First tap anywhere: allow speech on iPad. The touchstart listener lets buttons show their pressed look.
+    document.addEventListener("click", unlockSpeech, true);
+    document.addEventListener("touchstart", () => {}, { passive: true });
+
+    // Save as soon as the iPad sleeps or the app is closed
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        stopSpeech();
+        autoPauseTimer();
+        saveAppState();
+      }
+    });
+    document.addEventListener("pointerdown", noteActivity, { capture: true, passive: true });
+    document.addEventListener("keydown", noteActivity, true);
+    window.addEventListener("pagehide", () => saveAppState());
+
+    window.addEventListener("load", () => {
+      saveAppState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
