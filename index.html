@@ -218,6 +218,19 @@
     .ten-cell.counted { background: #DCFCE7; border: 2px solid #10B981; }
     .ten-cell .count-num { font-weight: 900; font-size: 1.6rem; color: #047857; }
 
+    /* Answer row: big answer button plus a small read-aloud button */
+    .opt-row { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
+    .opt-row .opt-main { flex: 1 1 auto; min-width: 0; }
+    .opt-row .opt-say { flex: 0 0 46px; border-radius: 16px; background: #FEF3C7; border: 2px solid #FCD34D; font-size: 1.15rem; }
+    .opt-row .opt-say:active { transform: scale(0.94); }
+    .opt-row.tried { opacity: 0.35; }
+    .opt-row.tried button { pointer-events: none; }
+    .opt-row.answer .opt-main { background: #D1FAE5; border-color: #10B981; }
+    .set-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .set-dots span { width: 13px; height: 13px; border-radius: 99px; background: #E2E8F0; }
+    .set-dots span.done { background: #34D399; }
+    .set-dots span.now { background: #FFFFFF; border: 3px solid #3A86FF; }
+
     /* iPad held sideways: tighten the spacing so questions fit without scrolling */
     @media (orientation: landscape) and (max-height: 800px) {
       body { padding-top: 10px !important; padding-bottom: 10px !important; }
@@ -232,7 +245,7 @@
   </style>
   <!-- COMPILED STYLES: generated from the class names used in this file, so the app needs no
        outside style service. If you add a NEW utility class, this block must be regenerated. -->
-  <style id="compiled-css">*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.inset-0{inset:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-24{height:6rem}.h-28{height:7rem}.h-5{height:1.25rem}.h-8{height:2rem}.max-h-\[90dvh\]{max-height:90dvh}.w-10{width:2.5rem}.w-12{width:3rem}.w-24{width:6rem}.w-28{width:7rem}.w-36{width:9rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-4{border-bottom-width:4px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-violet-500{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/80{background-color:#fffbebcc}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:#0f172a80}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:#fff3}.bg-white\/90{background-color:#ffffffe6}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:#34d39900 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:#38bdf800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-2{padding-left:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px #00000040;--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 #0000000d;--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-sky-300:hover{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-teal-600:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.hover\:bg-violet-200:hover{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.focus\:border-violet-500:focus{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid #0000;outline-offset:2px}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:p-6{padding:1.5rem}}</style>
+  <style id="compiled-css">*,::backdrop,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#3b82f680;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:initial}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:initial;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:initial}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.inset-0{inset:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-24{height:6rem}.h-28{height:7rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.max-h-\[90dvh\]{max-height:90dvh}.w-10{width:2.5rem}.w-12{width:3rem}.w-24{width:6rem}.w-28{width:7rem}.w-36{width:9rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-4{border-bottom-width:4px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-violet-500{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/80{background-color:#fffbebcc}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:#0f172a80}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:#ffffffe6}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:#34d39900 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:#38bdf800 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.pl-2{padding-left:.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-900{--tw-text-opacity:1;color:rgb(76 29 149/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.opacity-60{opacity:.6}.shadow{--tw-shadow:0 1px 3px 0 #0000001a,0 1px 2px -1px #0000001a;--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px #00000040;--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 #0000000d;--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a;--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-violet-200:hover{--tw-bg-opacity:1;background-color:rgb(221 214 254/var(--tw-bg-opacity,1))}.focus\:border-violet-500:focus{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid #0000;outline-offset:2px}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:p-6{padding:1.5rem}}</style>
 </head>
 <body class="p-3 sm:p-5 md:p-6">
 
@@ -442,11 +455,31 @@
         }
       },
 
+      // Math problems are made from these number ranges. Change them here; no other code needs to change.
       math: {
-        1: { label: "Tier 1 • K Early", description: "Subitizing, comparing, add/sub up to 5" },
-        2: { label: "Tier 2 • K Adv / 1st", description: "Ten-frames, add/sub up to 15" },
-        3: { label: "Tier 3 • 2nd Grade", description: "Place value, add/sub within 100, word problems" },
-        4: { label: "Tier 4 • 2nd Adv / 3rd", description: "Early multiplication arrays & missing numbers" }
+        1: {
+          label: "Tier 1 • K Early",
+          count: { n: [2, 9], emojis: ["🍎", "⭐", "🐥", "🍓", "🎈"] },
+          add5:  { a: [1, 3], b: [1, 2] },
+          sub5:  { a: [3, 5] }
+        },
+        2: {
+          label: "Tier 2 • K Adv / 1st",
+          make10: { a: [3, 9] },
+          add15:  { a: [6, 9], b: [3, 6] },   // always adds up to at least 10
+          sub10:  { a: [7, 12], b: [2, 5] }
+        },
+        3: {
+          label: "Tier 3 • 2nd Grade",
+          place:  { base: [12, 85] },
+          add100: { a: [21, 58], b: [12, 35] },
+          word:   { a: [14, 30], b: [5, 12] }
+        },
+        4: {
+          label: "Tier 4 • 2nd Adv / 3rd",
+          array:   { rows: [2, 5], cols: [2, 5] },
+          missing: { target: [20, 50] }
+        }
       }
     };
 
@@ -456,7 +489,7 @@
     const STORAGE_KEY = "brightsprout_v1_data";
     const BACKUP_KEY = "brightsprout_v1_backup";   // copy of the last good save, refreshed at each launch
     const DAMAGED_KEY = "brightsprout_v1_damaged"; // unreadable data is parked here, never thrown away
-    const SCHEMA_VERSION = 2;
+    const SCHEMA_VERSION = 3;
 
     function todayISO() {
       const d = new Date();
@@ -473,9 +506,13 @@
         baselineDone: false,
         stars: 0,
         skills: {
-          reading: { tier: startTier, streakRight: 0, streakWrong: 0, totalRight: 0, totalAttempts: 0 },
-          math:    { tier: startTier, streakRight: 0, streakWrong: 0, totalRight: 0, totalAttempts: 0 }
+          reading: { tier: startTier, recent: [], asked: 0, totalRight: 0, totalAttempts: 0 },
+          math:    { tier: startTier, recent: [], asked: 0, totalRight: 0, totalAttempts: 0 }
         },
+        autoRead: true,  // read each question aloud as it appears
+        typeStats: {},   // last 10 first tries for each kind of question, e.g. { rhyme: [1, 0, 1] }
+        review: [],      // missed problems waiting to come back
+        daily: null,     // today's set: { date, order, index }
         dailySeconds: { [todayISO()]: 0 },
         lastPlayed: null
       };
@@ -492,6 +529,20 @@
     const wholeNum = (x, fallback = 0) => (Number.isFinite(x) && x >= 0 ? Math.floor(x) : fallback);
     const cleanText = (x, fallback, max) => (typeof x === "string" && x.trim() ? x.trim().slice(0, max) : fallback);
 
+    const cleanResults = (x) => (Array.isArray(x) ? x.filter(v => v === 0 || v === 1).slice(-10) : []);
+
+    function cleanReview(x) {
+      if (!Array.isArray(x)) return [];
+      return x.filter(r => isObj(r) && typeof r.type === "string" && isObj(r.params))
+        .map(r => ({ type: r.type, params: r.params, due: wholeNum(r.due) })).slice(-12);
+    }
+
+    function cleanDaily(x) {
+      if (!isObj(x) || typeof x.date !== "string" || !Array.isArray(x.order) || !x.order.length || x.order.length > 30) return null;
+      if (!x.order.every(v => v === "reading" || v === "math")) return null;
+      return { date: x.date, order: [...x.order], index: Math.min(x.order.length, wholeNum(x.index)) };
+    }
+
     // Fills in anything missing or broken in one profile, using "base" for the defaults.
     function repairProfile(raw, base) {
       const p = isObj(raw) ? raw : {};
@@ -500,8 +551,8 @@
         const attempts = wholeNum(k.totalAttempts);
         return {
           tier: Math.min(4, Math.max(1, wholeNum(k.tier, def.tier))),
-          streakRight: wholeNum(k.streakRight),
-          streakWrong: wholeNum(k.streakWrong),
+          recent: cleanResults(k.recent),
+          asked: wholeNum(k.asked),
           totalRight: Math.min(attempts, wholeNum(k.totalRight)),
           totalAttempts: attempts
         };
@@ -513,6 +564,12 @@
         });
       }
       const skills = isObj(p.skills) ? p.skills : {};
+      const typeStats = {};
+      if (isObj(p.typeStats)) {
+        Object.keys(p.typeStats).forEach(k => {
+          if (/^[a-z0-9]{2,20}$/i.test(k)) typeStats[k] = cleanResults(p.typeStats[k]);
+        });
+      }
       return {
         id: base.id,
         name: cleanText(p.name, base.name, 24),
@@ -525,6 +582,10 @@
           reading: fixSkill(skills.reading, base.skills.reading),
           math: fixSkill(skills.math, base.skills.math)
         },
+        autoRead: p.autoRead !== false,
+        typeStats,
+        review: cleanReview(p.review),
+        daily: cleanDaily(p.daily),
         dailySeconds: days,
         lastPlayed: typeof p.lastPlayed === "string" ? p.lastPlayed : null
       };
@@ -540,7 +601,12 @@
       const profiles = fallbacks.map((base, i) => {
         const match = usable.find(p => p.id === base.id)
           || (usable.some(p => fallbacks.some(b => b.id === p.id)) ? null : usable[i]);
-        return match ? repairProfile(match, base) : base;
+        if (!match) return base;
+        const fixed = repairProfile(match, base);
+        // Saves from before version 3 used the old warm-up, which could place a child too high
+        // on a lucky guess. Run the new one once. Stars and totals are kept.
+        if (wholeNum(raw.schemaVersion, 1) < 3) fixed.baselineDone = false;
+        return fixed;
       });
       return {
         schemaVersion: SCHEMA_VERSION,
@@ -897,411 +963,334 @@
     }
 
     /* =====================================================================
-       6. QUESTION GENERATORS (READING & MATH, TIERS 1–4)
+       6. QUESTION TYPES
+       ---------------------------------------------------------------------
+       Each kind of question is one self-contained block:
+         subject, tier, name   where it belongs, and its name on the Parents screen
+         sayOptions            "always", or "afterMiss" when hearing the answers would
+                               give away a word the child is meant to read
+         pick()                chooses the item or numbers (this is what gets saved for review)
+         build(params)         turns that choice into the question on screen
        ===================================================================== */
-    function generateReadingQuestion(tier) {
-      const t = Math.max(1, Math.min(4, tier));
-      const bank = CURRICULUM_BANK.reading[t];
+    const inRange = (r) => randInt(r[0], r[1]);
+    const mathRange = (tier, type) => CURRICULUM_BANK.math[tier][type];
+    const bigText = (text, color) => `<div class="text-5xl sm:text-6xl font-black ${color}">${text}</div>`;
+    const wordCard = (word, colors) => `<div class="text-5xl font-black ${colors} border-4 rounded-3xl px-8 py-4 inline-block">${word}</div>`;
+    const picture = (emoji) => `<div class="text-7xl sm:text-8xl py-2">${emoji}</div>`;
 
-      if (t === 1) {
-        const mode = pickRandom(["letter", "rhyme", "cvc"]);
-        if (mode === "letter") {
-          const item = pickRandom(bank.letterSounds);
-          return {
-            subject: "reading",
-            tier: 1,
-            type: "letter",
-            prompt: `Which word starts with the letter ${item.letter} (${item.soundText})?`,
-            speak: `Which word starts with the letter ${item.letter}?`,
-            displayHTML: `<div class="text-6xl sm:text-7xl font-black text-sky-600 bg-sky-50 border-4 border-sky-200 rounded-3xl w-28 h-28 flex items-center justify-center mx-auto shadow-inner">${item.letter}</div>`,
-            options: shuffle(item.options),
-            answer: item.word,
-            walkthrough: {
-              kind: "reading",
-              word: item.word,
-              hint: `Listen to the first sound of ${item.word}. It starts with "${item.letter}".`,
-              tiles: [item.word[0], item.word.slice(1)]
-            }
-          };
-        }
-        if (mode === "rhyme") {
-          const item = pickRandom(bank.rhymes);
-          return {
-            subject: "reading",
-            tier: 1,
-            type: "rhyme",
-            prompt: `Which word rhymes with "${item.word}"?`,
-            speak: `Which word rhymes with ${item.word}?`,
-            displayHTML: `<div class="text-5xl font-black text-violet-700 bg-violet-50 border-4 border-violet-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
-            options: shuffle(item.options),
-            answer: item.answer,
-            walkthrough: {
-              kind: "reading",
-              word: item.answer,
-              hint: `Words that rhyme end with the same sound: "${item.tiles[1]}". Tap to blend ${item.answer}!`,
-              tiles: [item.answer[0], item.answer.slice(1)]
-            }
-          };
-        }
-        const item = pickRandom(bank.cvc);
-        return {
-          subject: "reading",
-          tier: 1,
-          type: "cvc",
-          prompt: `Tap the word that matches the picture!`,
-          speak: `Tap the word that matches the picture.`,
-          displayHTML: `<div class="text-7xl sm:text-8xl py-2">${item.emoji}</div>`,
-          options: shuffle(item.options),
-          answer: item.word,
-          walkthrough: {
-            kind: "reading",
-            word: item.word,
-            hint: `Let's sound out each letter for ${item.emoji}!`,
-            tiles: item.tiles
-          }
-        };
-      }
-
-      if (t === 2) {
-        const mode = pickRandom(["blend", "sight", "vowel"]);
-        if (mode === "blend") {
-          const item = pickRandom(bank.blends);
-          return {
-            subject: "reading",
-            tier: 2,
-            type: "blend",
-            prompt: `Which word matches the picture?`,
-            speak: `Which word matches the picture?`,
-            displayHTML: `<div class="text-7xl py-2">${item.emoji}</div>`,
-            options: shuffle(item.options),
-            answer: item.word,
-            walkthrough: {
-              kind: "reading",
-              word: item.word,
-              hint: `Tap each chunk to hear the blend, then blend the whole word!`,
-              tiles: item.tiles
-            }
-          };
-        }
-        if (mode === "sight") {
-          const item = pickRandom(bank.sightWords);
-          const distractors = bank.sightWords.filter(w => w.word !== item.word).map(w => w.word);
-          return {
-            subject: "reading",
-            tier: 2,
-            type: "sight",
-            prompt: `Fill in the missing sight word:`,
-            speak: item.sentence.replace("___", "blank"),
-            displayHTML: `<div class="text-2xl sm:text-3xl font-bold text-slate-700 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 leading-relaxed">"${item.sentence}"</div>`,
-            options: shuffle([item.word, ...shuffle(distractors).slice(0, 3)]),
-            answer: item.word,
-            walkthrough: {
-              kind: "reading",
-              word: item.word,
-              hint: `Break the sight word into parts. Tap each part to hear it!`,
-              tiles: item.tiles
-            }
-          };
-        }
-        const item = pickRandom(bank.vowelType);
-        return {
-          subject: "reading",
-          tier: 2,
-          type: "vowel",
-          prompt: `Does "${item.word}" have a Short or Long vowel sound?`,
-          speak: `Does ${item.word} have a short or long vowel sound?`,
-          displayHTML: `<div class="text-5xl font-black text-emerald-700 bg-emerald-50 border-4 border-emerald-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
-          options: shuffle(item.options),
-          answer: item.answer,
-          walkthrough: {
-            kind: "reading",
-            word: item.word,
-            hint: `Listen carefully to the vowel in the middle of "${item.word}". Silent "e" at the end makes the vowel say its name!`,
-            tiles: item.tiles
-          }
-        };
-      }
-
-      if (t === 3) {
-        const mode = pickRandom(["digraph", "compound", "syllable"]);
-        if (mode === "digraph") {
-          const item = pickRandom(bank.digraphs);
-          return {
-            subject: "reading",
-            tier: 3,
-            type: "digraph",
-            prompt: `Choose the right word for the picture:`,
-            speak: `Choose the right word for the picture.`,
-            displayHTML: `<div class="text-7xl py-2">${item.emoji}</div>`,
-            options: shuffle(item.options),
-            answer: item.word,
-            walkthrough: {
-              kind: "reading",
-              word: item.word,
-              hint: `Look at the team of letters working together! Tap each tile.`,
-              tiles: item.tiles
-            }
-          };
-        }
-        if (mode === "compound") {
-          const item = pickRandom(bank.compounds);
-          return {
-            subject: "reading",
-            tier: 3,
-            type: "compound",
-            prompt: `Put the two words together:`,
-            speak: `Put these two words together: ${item.tiles[0]} plus ${item.tiles[1]}.`,
-            displayHTML: `<div class="text-3xl sm:text-4xl font-black text-sky-700 bg-sky-50 border-2 border-sky-200 rounded-2xl px-6 py-4 inline-block">${item.prompt}</div>`,
-            options: shuffle(item.options),
-            answer: item.answer,
-            walkthrough: {
-              kind: "reading",
-              word: item.answer,
-              hint: `Tap the first word, then the second word, then blend them!`,
-              tiles: item.tiles
-            }
-          };
-        }
-        const item = pickRandom(bank.syllables);
-        return {
-          subject: "reading",
-          tier: 3,
-          type: "syllable",
-          prompt: `How many syllables (beats) are in this word?`,
-          speak: `How many syllables are in ${item.word}?`,
-          displayHTML: `<div class="text-5xl font-black text-violet-700 bg-violet-50 border-4 border-violet-200 rounded-3xl px-8 py-4 inline-block">${item.word}</div>`,
-          options: item.options,
-          answer: `${item.count} syllables`,
-          walkthrough: {
-            kind: "reading",
-            word: item.word,
-            hint: `Clap or tap each syllable tile to count the beats!`,
-            tiles: item.tiles
-          }
-        };
-      }
-
-      // Tier 4: Reading Passage Comprehension
-      const item = pickRandom(bank.passages);
+    // Reading items are remembered by one field (such as the word), so bank edits never break saved reviews.
+    function bankType(tier, list, key, info) {
+      const items = () => CURRICULUM_BANK.reading[tier][list];
       return {
-        subject: "reading",
-        tier: 4,
-        type: "passage",
-        prompt: `${item.title}`,
-        speak: `${item.title}. ${item.text} ${item.question}`,
-        displayHTML: `
-          <div class="text-left bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-base sm:text-lg leading-relaxed text-slate-800 font-semibold">
-            ${item.text}
-          </div>
-          <div class="mt-3 text-lg sm:text-xl font-extrabold text-sky-900">${item.question}</div>
-        `,
-        options: shuffle(item.options),
-        answer: item.answer,
-        walkthrough: {
-          kind: "reading",
-          word: item.answer,
-          hint: `Let's look back at the story clue! Tap the key word tiles, then read the answer.`,
-          tiles: item.tiles
+        subject: "reading", tier, ...info,
+        pick: () => ({ id: pickRandom(items())[key] }),
+        build: (p) => {
+          const item = items().find(x => x[key] === p.id);
+          return item ? info.make(item) : null;
         }
       };
     }
 
-    function generateMathQuestion(tier) {
-      const t = Math.max(1, Math.min(4, tier));
+    const QUESTION_TYPES = {
+      /* ---------- Reading, Tier 1 ---------- */
+      letter: bankType(1, "letterSounds", "letter", {
+        name: "First sounds", sayOptions: "always",
+        make: (item) => ({
+          prompt: `Which word starts with the letter ${item.letter}?`,
+          displayHTML: `<div class="text-6xl sm:text-7xl font-black text-sky-600 bg-sky-50 border-4 border-sky-200 rounded-3xl w-28 h-28 flex items-center justify-center mx-auto shadow-inner">${item.letter}</div>`,
+          options: shuffle(item.options), answer: item.word,
+          hint: `Tap the speakers to hear each word. Which one starts with ${item.letter}?`,
+          walkthrough: { kind: "reading", word: item.word, hint: `Listen to the first sound of ${item.word}. It starts with "${item.letter}".`, tiles: [item.word[0], item.word.slice(1)] }
+        })
+      }),
+      rhyme: bankType(1, "rhymes", "word", {
+        name: "Rhyming", sayOptions: "always",
+        make: (item) => ({
+          prompt: `Which word rhymes with "${item.word}"?`,
+          speak: `Which word rhymes with ${item.word}?`,
+          displayHTML: wordCard(item.word, "text-violet-700 bg-violet-50 border-violet-200"),
+          options: shuffle(item.options), answer: item.answer,
+          hint: `Rhyming words sound the same at the end. Which one ends like ${item.word}?`,
+          walkthrough: { kind: "reading", word: item.answer, hint: `Words that rhyme end with the same sound: "${item.tiles[1]}". Tap to blend ${item.answer}!`, tiles: [item.answer[0], item.answer.slice(1)] }
+        })
+      }),
+      cvc: bankType(1, "cvc", "word", {
+        name: "Short words", sayOptions: "afterMiss",
+        make: (item) => ({
+          prompt: "Tap the word that matches the picture!",
+          displayHTML: picture(item.emoji),
+          options: shuffle(item.options), answer: item.word,
+          hint: "Good try! Look at every letter: first, middle, and last.",
+          walkthrough: { kind: "reading", word: item.word, hint: `Let's sound out each letter for ${item.emoji}!`, tiles: item.tiles }
+        })
+      }),
 
-      if (t === 1) {
-        const mode = pickRandom(["count", "add5", "sub5"]);
-        if (mode === "count") {
-          const n = randInt(2, 9);
-          const emoji = pickRandom(["🍎", "⭐", "🐥", "🍓", "🎈"]);
+      /* ---------- Reading, Tier 2 ---------- */
+      blend: bankType(2, "blends", "word", {
+        name: "Blends", sayOptions: "afterMiss",
+        make: (item) => ({
+          prompt: "Which word matches the picture?",
+          displayHTML: picture(item.emoji),
+          options: shuffle(item.options), answer: item.word,
+          hint: "Good try! Look at the first two letters, then check the rest.",
+          walkthrough: { kind: "reading", word: item.word, hint: "Tap each chunk to hear the blend, then blend the whole word!", tiles: item.tiles }
+        })
+      }),
+      sight: bankType(2, "sightWords", "word", {
+        name: "Sight words", sayOptions: "afterMiss",
+        make: (item) => ({
+          prompt: "Fill in the missing word:",
+          speak: `Which word is missing? ${item.sentence.replace("___", "blank")}`,
+          displayHTML: `<div class="text-2xl sm:text-3xl font-bold text-slate-700 bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 leading-relaxed">"${item.sentence}"</div>`,
+          options: shuffle([item.word, ...shuffle(CURRICULUM_BANK.reading[2].sightWords.filter(w => w.word !== item.word).map(w => w.word)).slice(0, 3)]),
+          answer: item.word,
+          hint: "Try each word in the sentence. Which one sounds right?",
+          walkthrough: { kind: "reading", word: item.word, hint: "Break the sight word into parts. Tap each part to hear it!", tiles: item.tiles }
+        })
+      }),
+      vowel: bankType(2, "vowelType", "word", {
+        name: "Long and short vowels", sayOptions: "always", skipWarmup: true, // only two choices, so too easy to guess
+        make: (item) => ({
+          prompt: `Does "${item.word}" have a short or long vowel sound?`,
+          speak: `Does ${item.word} have a short or long vowel sound?`,
+          displayHTML: wordCard(item.word, "text-emerald-700 bg-emerald-50 border-emerald-200"),
+          options: shuffle(item.options), answer: item.answer, hint: "",
+          walkthrough: {
+            kind: "reading", word: item.word, tiles: item.tiles,
+            hint: item.answer.startsWith("Long")
+              ? `The silent "e" at the end makes the vowel say its own name. That's ${item.answer}!`
+              : `There's no silent "e" at the end, so the vowel makes its short sound. That's ${item.answer}!`
+          }
+        })
+      }),
+
+      /* ---------- Reading, Tier 3 ---------- */
+      digraph: bankType(3, "digraphs", "word", {
+        name: "Letter teams", sayOptions: "afterMiss",
+        make: (item) => ({
+          prompt: "Choose the right word for the picture:",
+          displayHTML: picture(item.emoji),
+          options: shuffle(item.options), answer: item.word,
+          hint: "Good try! Look for letters that work as a team, then check the rest.",
+          walkthrough: { kind: "reading", word: item.word, hint: "Look at the team of letters working together! Tap each tile.", tiles: item.tiles }
+        })
+      }),
+      compound: bankType(3, "compounds", "answer", {
+        name: "Compound words", sayOptions: "afterMiss",
+        make: (item) => ({
+          prompt: "Put the two words together:",
+          speak: `Put these two words together: ${item.tiles[0]}, and ${item.tiles[1]}.`,
+          displayHTML: `<div class="text-3xl sm:text-4xl font-black text-sky-700 bg-sky-50 border-2 border-sky-200 rounded-2xl px-6 py-4 inline-block">${item.prompt}</div>`,
+          options: shuffle(item.options), answer: item.answer,
+          hint: "Find the word that has both parts in it.",
+          walkthrough: { kind: "reading", word: item.answer, hint: "Tap the first word, then the second word, then blend them!", tiles: item.tiles }
+        })
+      }),
+      syllable: bankType(3, "syllables", "word", {
+        name: "Syllables", sayOptions: "always",
+        make: (item) => ({
+          prompt: "How many syllables (beats) are in this word?",
+          speak: `How many syllables, or beats, are in ${item.word}?`,
+          displayHTML: wordCard(item.word, "text-violet-700 bg-violet-50 border-violet-200"),
+          options: item.options, answer: item.count === 1 ? "1 syllable" : `${item.count} syllables`,
+          hint: "Say the word slowly and clap once for each beat.",
+          walkthrough: { kind: "reading", word: item.word, hint: `Tap each tile and count the beats. There are ${item.count}!`, tiles: item.tiles }
+        })
+      }),
+
+      /* ---------- Reading, Tier 4 ---------- */
+      passage: bankType(4, "passages", "title", {
+        name: "Story questions", sayOptions: "always",
+        make: (item) => ({
+          prompt: item.title,
+          speak: item.question,
+          autoSpeak: "Read the story. Then answer the question.",
+          story: `${item.title}. ${item.text}`,
+          displayHTML: `
+            <div class="text-left bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-base sm:text-lg leading-relaxed text-slate-800 font-semibold">${item.text}</div>
+            <div class="mt-3 text-lg sm:text-xl font-extrabold text-sky-900">${item.question}</div>`,
+          options: shuffle(item.options), answer: item.answer,
+          hint: "Look back at the story. The answer is in there!",
+          walkthrough: { kind: "reading", word: item.answer, hint: "Tap the key word tiles, then read the answer. Next you'll see the story again!", tiles: item.tiles }
+        })
+      }),
+
+      /* ---------- Math, Tier 1 ---------- */
+      count: {
+        subject: "math", tier: 1, name: "Counting",
+        pick: () => { const r = mathRange(1, "count"); return { n: inRange(r.n), pic: randInt(0, r.emojis.length - 1) }; },
+        build: ({ n, pic }) => {
+          const emojis = mathRange(1, "count").emojis, emoji = emojis[pic % emojis.length];
           return {
-            subject: "math",
-            tier: 1,
-            type: "count",
-            prompt: `How many ${emoji} do you see?`,
-            speak: `How many do you see? Count them carefully!`,
+            prompt: `How many ${emoji} do you see?`, speak: "How many do you see? Count them carefully!",
             displayHTML: `<div class="text-4xl sm:text-5xl tracking-wider leading-relaxed bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 max-w-md mx-auto">${Array(n).fill(emoji).join(" ")}</div>`,
-            options: makeNumericOptions(n, 1, 4),
-            answer: n,
+            options: makeNumericOptions(n, 1, 4), answer: n,
+            hint: "Point to each one and count slowly.",
             walkthrough: { kind: "count", a: n, emoji }
           };
         }
-        if (mode === "add5") {
-          const a = randInt(1, 3);
-          const b = randInt(1, 2);
-          const ans = a + b;
-          return {
-            subject: "math",
-            tier: 1,
-            type: "add5",
-            prompt: `What is ${a} + ${b}?`,
-            speak: `What is ${a} plus ${b}?`,
-            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
-            options: makeNumericOptions(ans, 1, 4),
-            answer: ans,
-            walkthrough: { kind: "add", a, b }
-          };
-        }
-        const a = randInt(3, 5);
-        const b = randInt(1, a - 1);
-        const ans = a - b;
-        return {
-          subject: "math",
-          tier: 1,
-          type: "sub5",
-          prompt: `What is ${a} - ${b}?`,
-          speak: `What is ${a} minus ${b}?`,
-          displayHTML: `<div class="text-5xl sm:text-6xl font-black text-coral-600" style="color:#E11D48;">${a} − ${b} = ?</div>`,
-          options: makeNumericOptions(ans, 0, 4),
-          answer: ans,
+      },
+      add5: {
+        subject: "math", tier: 1, name: "Adding to 5",
+        pick: () => { const r = mathRange(1, "add5"); return { a: inRange(r.a), b: inRange(r.b) }; },
+        build: ({ a, b }) => ({
+          prompt: `What is ${a} + ${b}?`, speak: `What is ${a} plus ${b}?`,
+          displayHTML: bigText(`${a} + ${b} = ?`, "text-sky-700"),
+          options: makeNumericOptions(a + b, 1, 4), answer: a + b,
+          hint: `Hold up ${a} finger${a === 1 ? "" : "s"}. Now put up ${b} more. How many?`,
+          walkthrough: { kind: "add", a, b }
+        })
+      },
+      sub5: {
+        subject: "math", tier: 1, name: "Taking away from 5",
+        pick: () => { const a = inRange(mathRange(1, "sub5").a); return { a, b: randInt(1, a - 1) }; },
+        build: ({ a, b }) => ({
+          prompt: `What is ${a} − ${b}?`, speak: `What is ${a} minus ${b}?`,
+          displayHTML: bigText(`${a} − ${b} = ?`, "text-rose-600"),
+          options: makeNumericOptions(a - b, 0, 4), answer: a - b,
+          hint: `Hold up ${a} fingers. Now put ${b} down. How many are left?`,
           walkthrough: { kind: "sub", a, b }
-        };
-      }
+        })
+      },
 
-      if (t === 2) {
-        const mode = pickRandom(["make10", "add15", "sub10"]);
-        if (mode === "make10") {
-          const a = randInt(3, 9);
-          const need = 10 - a;
-          return {
-            subject: "math",
-            tier: 2,
-            type: "make10",
-            prompt: `How many more to make 10?`,
-            speak: `We have ${a} blue dots. How many more dots do we need to fill the ten-frame?`,
-            displayHTML: `
-              <div class="text-2xl font-extrabold text-sky-800 mb-2">${a} + ? = 10</div>
-              ${renderTenFrameHTML(a, need, true)}
-            `,
-            options: makeNumericOptions(need, 1, 4),
-            answer: need,
-            walkthrough: { kind: "make10", a, b: need }
-          };
-        }
-        if (mode === "add15") {
-          const a = randInt(6, 9);
-          const b = randInt(Math.max(3, 10 - a), 6); // always reaches 10, so "make 10" makes sense
-          const ans = a + b;
-          return {
-            subject: "math",
-            tier: 2,
-            type: "add15",
-            prompt: `Solve by making 10 first!`,
-            speak: `What is ${a} plus ${b}?`,
-            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
-            options: makeNumericOptions(ans, 5, 4),
-            answer: ans,
-            walkthrough: { kind: "make10add", a, b }
-          };
-        }
-        const a = randInt(7, 12);
-        const b = randInt(2, 5);
-        const ans = a - b;
-        return {
-          subject: "math",
-          tier: 2,
-          type: "sub10",
-          prompt: `What is ${a} − ${b}?`,
-          speak: `What is ${a} minus ${b}?`,
-          displayHTML: `<div class="text-5xl sm:text-6xl font-black text-rose-600">${a} − ${b} = ?</div>`,
-          options: makeNumericOptions(ans, 0, 4),
-          answer: ans,
+      /* ---------- Math, Tier 2 ---------- */
+      make10: {
+        subject: "math", tier: 2, name: "Making 10",
+        pick: () => ({ a: inRange(mathRange(2, "make10").a) }),
+        build: ({ a }) => ({
+          prompt: "How many more to make 10?",
+          speak: `There ${a === 1 ? "is 1 blue dot" : `are ${a} blue dots`}. How many more to make 10?`,
+          displayHTML: `<div class="text-2xl font-extrabold text-sky-800 mb-2">${a} + ? = 10</div>${renderTenFrameHTML(a, 10 - a, true)}`,
+          options: makeNumericOptions(10 - a, 1, 4), answer: 10 - a,
+          hint: "Count the green dashed spots.",
+          walkthrough: { kind: "make10", a, b: 10 - a }
+        })
+      },
+      add15: {
+        subject: "math", tier: 2, name: "Adding past 10",
+        pick: () => { const r = mathRange(2, "add15"), a = inRange(r.a); return { a, b: randInt(Math.max(r.b[0], 10 - a), r.b[1]) }; },
+        build: ({ a, b }) => ({
+          prompt: "Solve by making 10 first!", speak: `What is ${a} plus ${b}? Try making 10 first!`,
+          displayHTML: bigText(`${a} + ${b} = ?`, "text-sky-700"),
+          options: makeNumericOptions(a + b, 5, 4), answer: a + b,
+          hint: `${a} needs ${10 - a} more to make 10. Then add what's left.`,
+          walkthrough: { kind: "make10add", a, b }
+        })
+      },
+      sub10: {
+        subject: "math", tier: 2, name: "Taking away from 12",
+        pick: () => { const r = mathRange(2, "sub10"); return { a: inRange(r.a), b: inRange(r.b) }; },
+        build: ({ a, b }) => ({
+          prompt: `What is ${a} − ${b}?`, speak: `What is ${a} minus ${b}?`,
+          displayHTML: bigText(`${a} − ${b} = ?`, "text-rose-600"),
+          options: makeNumericOptions(a - b, 0, 4), answer: a - b,
+          hint: `Start at ${a} and count back ${b}.`,
           walkthrough: { kind: "sub", a, b }
-        };
-      }
+        })
+      },
 
-      if (t === 3) {
-        const mode = pickRandom(["place", "add100", "word"]);
-        if (mode === "place") {
-          const base = randInt(12, 85);
-          const delta = pickRandom([10, -10]);
-          const ans = base + delta;
-          const label = delta > 0 ? "10 MORE than" : "10 LESS than";
-          return {
-            subject: "math",
-            tier: 3,
-            type: "place",
-            prompt: `What is ${label} ${base}?`,
-            speak: `What is ${label} ${base}?`,
-            displayHTML: `<div class="text-4xl sm:text-5xl font-black text-violet-700 bg-violet-50 border-2 border-violet-200 rounded-2xl px-6 py-4 inline-block">${base} ${delta > 0 ? "+ 10" : "− 10"} = ?</div>`,
-            options: makeNumericOptions(ans, 0, 4),
-            answer: ans,
-            walkthrough: { kind: "place", base, delta }
-          };
-        }
-        if (mode === "add100") {
-          const a = randInt(21, 58);
-          const b = randInt(12, 35);
-          const ans = a + b;
-          return {
-            subject: "math",
-            tier: 3,
-            type: "add100",
-            prompt: `Add the tens and ones:`,
-            speak: `What is ${a} plus ${b}?`,
-            displayHTML: `<div class="text-5xl sm:text-6xl font-black text-sky-700">${a} + ${b} = ?</div>`,
-            options: makeNumericOptions(ans, 10, 4),
-            answer: ans,
-            walkthrough: { kind: "splitAdd", a, b }
-          };
-        }
-        const a = randInt(14, 30);
-        const b = randInt(5, 12);
-        const ans = a + b;
-        return {
-          subject: "math",
-          tier: 3,
-          type: "word",
-          prompt: `Story Problem`,
-          speak: `Maya has ${a} stickers. Her brother gives her ${b} more stickers. How many stickers does Maya have now?`,
-          displayHTML: `<div class="text-xl sm:text-2xl font-bold text-slate-700 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 leading-relaxed">Maya has <b>${a}</b> stickers. Her brother gives her <b>${b}</b> more. How many does she have now?</div>`,
-          options: makeNumericOptions(ans, 10, 4),
-          answer: ans,
+      /* ---------- Math, Tier 3 ---------- */
+      place: {
+        subject: "math", tier: 3, name: "10 more, 10 less",
+        pick: () => ({ base: inRange(mathRange(3, "place").base), delta: pickRandom([10, -10]) }),
+        build: ({ base, delta }) => ({
+          prompt: `What is 10 ${delta > 0 ? "MORE" : "LESS"} than ${base}?`, speak: `What is 10 ${delta > 0 ? "more" : "less"} than ${base}?`,
+          displayHTML: `<div class="text-4xl sm:text-5xl font-black text-violet-700 bg-violet-50 border-2 border-violet-200 rounded-2xl px-6 py-4 inline-block">${base} ${delta > 0 ? "+ 10" : "− 10"} = ?</div>`,
+          options: makeNumericOptions(base + delta, 0, 4), answer: base + delta,
+          hint: "The ones stay the same. Only the tens change.",
+          walkthrough: { kind: "place", base, delta }
+        })
+      },
+      add100: {
+        subject: "math", tier: 3, name: "Adding two-digit numbers",
+        pick: () => { const r = mathRange(3, "add100"); return { a: inRange(r.a), b: inRange(r.b) }; },
+        build: ({ a, b }) => ({
+          prompt: "Add the tens and ones:", speak: `What is ${a} plus ${b}?`,
+          displayHTML: bigText(`${a} + ${b} = ?`, "text-sky-700"),
+          options: makeNumericOptions(a + b, 10, 4), answer: a + b,
+          hint: "Add the tens first. Then add the ones. Then put them together.",
           walkthrough: { kind: "splitAdd", a, b }
-        };
-      }
+        })
+      },
+      word: {
+        subject: "math", tier: 3, name: "Story problems",
+        pick: () => { const r = mathRange(3, "word"); return { a: inRange(r.a), b: inRange(r.b) }; },
+        build: ({ a, b }) => ({
+          prompt: "Story Problem", speak: `Maya has ${a} stickers. Her brother gives her ${b} more. How many does she have now?`,
+          displayHTML: `<div class="text-xl sm:text-2xl font-bold text-slate-700 bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 leading-relaxed">Maya has <b>${a}</b> stickers. Her brother gives her <b>${b}</b> more. How many does she have now?</div>`,
+          options: makeNumericOptions(a + b, 10, 4), answer: a + b,
+          hint: `Maya gets more, so we add. What is ${a} plus ${b}?`,
+          walkthrough: { kind: "splitAdd", a, b }
+        })
+      },
 
-      // Tier 4: Early multiplication arrays & missing numbers
-      const mode = pickRandom(["array", "missing"]);
-      if (mode === "array") {
-        const rows = randInt(2, 5);
-        const cols = randInt(2, 5);
-        const ans = rows * cols;
-        let gridHTML = `<div class="inline-flex flex-col gap-2 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">`;
-        for (let r = 0; r < rows; r++) {
-          gridHTML += `<div class="flex gap-2 justify-center">` + Array(cols).fill(`<span class="text-2xl sm:text-3xl">⭐</span>`).join("") + `</div>`;
+      /* ---------- Math, Tier 4 ---------- */
+      array: {
+        subject: "math", tier: 4, name: "Rows and columns",
+        pick: () => { const r = mathRange(4, "array"); return { rows: inRange(r.rows), cols: inRange(r.cols) }; },
+        build: ({ rows, cols }) => {
+          const row = `<div class="flex gap-2 justify-center">${`<span class="text-2xl sm:text-3xl">⭐</span>`.repeat(cols)}</div>`;
+          return {
+            prompt: `${rows} rows of ${cols} stars. How many in all?`, speak: `${rows} rows of ${cols} stars. How many in all?`,
+            displayHTML: `<div class="text-2xl font-extrabold text-sky-900 mb-2">${rows} × ${cols} = ?</div>
+              <div class="inline-flex flex-col gap-2 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">${row.repeat(rows)}</div>`,
+            options: makeNumericOptions(rows * cols, 2, 4), answer: rows * cols,
+            hint: `Count by ${cols}s, once for each row.`,
+            walkthrough: { kind: "array", rows, cols }
+          };
         }
-        gridHTML += `</div>`;
-        return {
-          subject: "math",
-          tier: 4,
-          type: "array",
-          prompt: `${rows} rows of ${cols} stars. How many in all?`,
-          speak: `${rows} rows of ${cols} stars. What is ${rows} times ${cols}?`,
-          displayHTML: `
-            <div class="text-2xl font-extrabold text-sky-900 mb-2">${rows} × ${cols} = ?</div>
-            ${gridHTML}
-          `,
-          options: makeNumericOptions(ans, 2, 4),
-          answer: ans,
-          walkthrough: { kind: "array", rows, cols }
-        };
+      },
+      missing: {
+        subject: "math", tier: 4, name: "Missing numbers",
+        pick: () => { const target = inRange(mathRange(4, "missing").target); return { target, part: randInt(7, target - 6) }; },
+        build: ({ target, part }) => ({
+          prompt: "Find the missing number:", speak: `${part} plus what number equals ${target}?`,
+          displayHTML: `<div class="text-5xl font-black text-violet-700">${part} + <span class="inline-block border-b-4 border-violet-500 px-4">?</span> = ${target}</div>`,
+          options: makeNumericOptions(target - part, 1, 4), answer: target - part,
+          hint: `Start at ${part} and count up to ${target}. How far did you go?`,
+          walkthrough: { kind: "hops", from: part, to: target }
+        })
       }
+    };
 
-      const target = randInt(20, 50);
-      const part = randInt(7, target - 6);
-      const ans = target - part;
-      return {
-        subject: "math",
-        tier: 4,
-        type: "missing",
-        prompt: `Find the missing number:`,
-        speak: `${part} plus what number equals ${target}?`,
-        displayHTML: `<div class="text-5xl font-black text-violet-700">${part} + <span class="inline-block border-b-4 border-violet-500 px-4">?</span> = ${target}</div>`,
-        options: makeNumericOptions(ans, 1, 4),
-        answer: ans,
-        walkthrough: { kind: "hops", from: part, to: target }
-      };
+    const typesFor = (subject, tier) =>
+      Object.keys(QUESTION_TYPES).filter(k => QUESTION_TYPES[k].subject === subject && QUESTION_TYPES[k].tier === tier);
+
+    // Returns null if a saved problem no longer makes sense (for example, its word left the bank).
+    function makeQuestion(type, params) {
+      const def = Object.prototype.hasOwnProperty.call(QUESTION_TYPES, type) ? QUESTION_TYPES[type] : null;
+      if (!def) return null;
+      if (def.subject === "math" && !(Object.keys(params).length && Object.values(params).every(Number.isInteger))) return null;
+      try {
+        const q = def.build(params);
+        if (!q || !q.options.some(o => String(o) === String(q.answer))) return null;
+        return {
+          speak: q.prompt, ...q, type, params,
+          subject: def.subject, tier: def.tier,
+          sayOptions: def.sayOptions || "always",
+          key: questionKey(type, params)
+        };
+      } catch (err) {
+        return null;
+      }
+    }
+
+    const questionKey = (type, params) => `${type}:${Object.keys(params).sort().map(k => params[k]).join(",")}`;
+
+    let lastKeys = []; // the last few problems, so the same one doesn't pop straight back up
+
+    function freshQuestion(type) {
+      let q = null;
+      for (let i = 0; i < 15; i++) {
+        q = makeQuestion(type, QUESTION_TYPES[type].pick());
+        if (q && !lastKeys.includes(q.key)) break;
+      }
+      return q;
+    }
+
+    function rememberQuestion(q) {
+      lastKeys = [...lastKeys, q.key].slice(-6);
+      return q;
     }
 
     function renderTenFrameHTML(countA, countB = 0, useGhost = false) {
@@ -1318,11 +1307,10 @@
     /* =====================================================================
        7. VIEW STATE & CONTROLLERS
        ===================================================================== */
-    let activeSubject = "math"; // "reading" | "math"
     let currentQuestion = null;
-    let baselineQueue = [];
-    let baselineIndex = 0;
-    let baselineResults = { reading: [], math: [] };
+    let warmup = null;      // the warm-up in progress
+    let session = null;     // the set in progress: { mode, order, index, fixed, stars, daily }
+    let attempt = null;     // the question on screen: { stage, tries, isReview, shownAt }
     let feedbackLock = false;
 
     /* Every screen change goes through enterScreen(). It releases the answer lock and stops speech.
@@ -1393,11 +1381,10 @@
                 <div class="text-xs font-extrabold uppercase tracking-wide text-slate-400 mt-1">${escapeHTML(p.trackLabel)}</div>
                 <div class="flex flex-wrap justify-center gap-2 mt-4">
                   <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">⭐ ${p.stars} stars</span>
-                  <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">📚 T${p.skills.reading.tier}</span>
-                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🔢 T${p.skills.math.tier}</span>
+                  ${isSetDone(p) ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Today's set done</span>` : ""}
                 </div>
                 <div class="mt-3 text-xs font-bold text-slate-400">
-                  ${p.baselineDone ? `Today: ${totalMins} min` : "✨ Includes quick Baseline Check!"}
+                  ${p.baselineDone ? `Today: ${totalMins} min` : "✨ Starts with a quick warm-up!"}
                 </div>
               </button>
             `;
@@ -1406,241 +1393,426 @@
       `;
     }
 
+    /* ---------------- DAILY SET ----------------
+       10 questions chosen by the app. Younger children get a block of reading, then a block of
+       math. From a starting tier of 3 up, the two subjects are mixed together. */
+    const SET_SIZE = 10;
+
+    function newOrder(profile) {
+      const half = SET_SIZE / 2;
+      const order = [...Array(half).fill("reading"), ...Array(half).fill("math")];
+      return profile.defaultTier >= 3 ? shuffle(order) : order;
+    }
+
+    function todaysSet(profile) {
+      if (!profile.daily || profile.daily.date !== todayISO()) {
+        profile.daily = { date: todayISO(), order: newOrder(profile), index: 0 };
+        saveAppState();
+      }
+      return profile.daily;
+    }
+
+    function isSetDone(profile) {
+      const d = profile.daily;
+      return !!d && d.date === todayISO() && d.index >= d.order.length;
+    }
+
+    function setDotsHTML(index, total) {
+      return `<div class="set-dots" role="img" aria-label="${index} of ${total} done">${Array.from({ length: total }, (_, i) =>
+        `<span class="${i < index ? "done" : i === index ? "now" : ""}"></span>`).join("")}</div>`;
+    }
+
     /* ---------------- PROFILE DASHBOARD ---------------- */
     function renderDashboard() {
       enterScreen("dashboard");
       updateHeaderUI();
       const profile = getActiveProfile();
-      const rTier = profile.skills.reading.tier;
-      const mTier = profile.skills.math.tier;
+      const daily = todaysSet(profile);
+      const done = isSetDone(profile);
+      const choice = (mode, icon, label, look) => `
+        <button onclick="startPractice('${mode}')" class="tap-btn ${look} text-white rounded-3xl p-5 flex flex-col items-center justify-center gap-1">
+          <span class="text-4xl">${icon}</span><span class="text-xl font-black">${label}</span>
+        </button>`;
 
       document.getElementById("main-view").innerHTML = `
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-white text-center animate-pop max-w-2xl mx-auto w-full">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-4 border-white text-center animate-pop max-w-2xl mx-auto w-full q-card">
           <div class="text-6xl mb-2">${escapeHTML(profile.avatar)}</div>
           <h2 class="text-3xl font-black text-slate-800">Hi, ${escapeHTML(profile.name)}!</h2>
-          <p class="text-slate-500 font-semibold mt-1">What would you like to practice?</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
-            <button onclick="startPractice('reading')" class="tap-btn shadow-3d-blue bg-blue-500 hover:bg-blue-600 text-white rounded-3xl p-6 flex flex-col items-center justify-center gap-2">
-              <span class="text-5xl">📚</span>
-              <span class="text-2xl font-black">Reading</span>
-              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Tier ${rTier} • ${CURRICULUM_BANK.reading[rTier].label.split("•")[1].trim()}</span>
-            </button>
-
-            <button onclick="startPractice('math')" class="tap-btn shadow-3d-green bg-teal-500 hover:bg-teal-600 text-white rounded-3xl p-6 flex flex-col items-center justify-center gap-2">
-              <span class="text-5xl">🔢</span>
-              <span class="text-2xl font-black">Math</span>
-              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Tier ${mTier} • ${CURRICULUM_BANK.math[mTier].label.split("•")[1].trim()}</span>
-            </button>
-          </div>
-
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-bold text-slate-500">
-            <span class="bg-slate-100 px-3 py-1.5 rounded-xl">Reading streak: ${profile.skills.reading.streakRight} 🔥</span>
-            <span class="bg-slate-100 px-3 py-1.5 rounded-xl">Math streak: ${profile.skills.math.streakRight} 🔥</span>
-          </div>
+          ${done ? `
+            <p class="text-slate-500 font-semibold mt-1 text-lg">You finished today's set! Want to keep going? You choose!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+              ${choice("reading", "📚", "Reading", "shadow-3d-blue bg-blue-500")}
+              ${choice("math", "🔢", "Math", "shadow-3d-green bg-teal-500")}
+              ${choice("mix", "🎲", "Both", "shadow-3d-amber bg-amber-500")}
+            </div>` : `
+            <p class="text-slate-500 font-semibold mt-1 mb-5 text-lg">${daily.index ? "Let's finish today's set!" : "Ready for today's set?"}</p>
+            ${setDotsHTML(daily.index, daily.order.length)}
+            <button onclick="startPractice('daily')" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-3xl rounded-3xl px-10 py-7 mt-6 w-full">
+              ${daily.index ? "Keep Going!" : "Start!"} 🚀
+            </button>`}
         </div>
       `;
+      const text = done ? "You finished today's set! You can choose what to do next." : daily.index ? "Tap Keep Going to finish today's set!" : `Hi, ${profile.name}! Tap Start when you're ready!`;
+      if (profile.autoRead) later(() => speakText(text), 350);
     }
 
-    /* ---------------- BASELINE QUIZ (8 QUESTIONS) ---------------- */
+    /* ---------------- WARM-UP (PLACEMENT) ----------------
+       Starts at each child's own starting tier. A tier is passed with 2 out of 2 correct.
+       Pass: try the next tier, up to one above the start. Miss: stop, or step down until one is passed. */
     function startBaseline() {
-      baselineQueue = [
-        { subject: "reading", tier: 1 },
-        { subject: "reading", tier: 2 },
-        { subject: "reading", tier: 3 },
-        { subject: "reading", tier: 4 },
-        { subject: "math", tier: 1 },
-        { subject: "math", tier: 2 },
-        { subject: "math", tier: 3 },
-        { subject: "math", tier: 4 }
-      ];
-      baselineIndex = 0;
-      baselineResults = { reading: [], math: [] };
+      const start = getActiveProfile().defaultTier;
+      const track = () => ({ tier: start, right: 0, direction: 0, used: [], placed: null });
+      warmup = { subject: "reading", count: 0, top: Math.min(4, start + 1), reading: track(), math: track() };
       nextBaselineQuestion();
     }
 
     function nextBaselineQuestion() {
-      if (baselineIndex >= baselineQueue.length) {
-        finishBaseline();
-        return;
-      }
       enterScreen("baseline");
-      const spec = baselineQueue[baselineIndex];
-      currentQuestion = spec.subject === "reading"
-        ? generateReadingQuestion(spec.tier)
-        : generateMathQuestion(spec.tier);
-      renderQuestionCard(true);
+      if (warmup[warmup.subject].placed !== null) {
+        if (warmup.subject === "math") {
+          finishBaseline();
+          return;
+        }
+        warmup.subject = "math";
+      }
+      const t = warmup[warmup.subject];
+      const types = typesFor(warmup.subject, t.tier).filter(k => !QUESTION_TYPES[k].skipWarmup);
+      const unused = types.filter(k => !t.used.includes(k));
+      const type = pickRandom(unused.length ? unused : types);
+      t.used.push(type);
+      warmup.count++;
+      currentQuestion = rememberQuestion(freshQuestion(type));
+      attempt = { stage: "warmup", tries: 0, isReview: false, shownAt: Date.now() };
+      renderQuestionCard();
+    }
+
+    function recordWarmup(correct) {
+      const t = warmup[currentQuestion.subject];
+      if (correct) {
+        t.right++;
+        if (t.right < 2) return;
+        // Passed this tier
+        if (t.direction < 0 || t.tier >= warmup.top) t.placed = t.tier;
+        else { t.direction = 1; t.tier++; }
+      } else if (t.direction > 0) {
+        t.placed = t.tier - 1; // the tier below was already passed
+      } else if (t.tier === 1) {
+        t.placed = 1;
+      } else {
+        t.direction = -1;
+        t.tier--;
+      }
+      t.right = 0;
+      t.used = [];
+    }
+
+    function answerWarmup(correct, unsure) {
+      recordWarmup(correct);
+      playTone("click");
+      showBanner(unsure ? "That's okay! Let's try another one." : "Got it! Here comes the next one...", "bg-sky-50 text-sky-800 border border-sky-200");
+      if (unsure) speakText("That's okay! Let's try another one.");
+      later(nextBaselineQuestion, unsure ? 1900 : 700);
+    }
+
+    function dontKnowYet() {
+      if (feedbackLock || !attempt || attempt.stage !== "warmup") return;
+      feedbackLock = true;
+      answerWarmup(false, true);
+    }
+
+    function setTier(profile, subject, tier) {
+      const skill = profile.skills[subject];
+      skill.tier = Math.max(1, Math.min(4, tier));
+      skill.recent = [];
+      // Harder problems left over from a higher tier shouldn't keep coming back
+      profile.review = profile.review.filter(r => {
+        const def = QUESTION_TYPES[r.type];
+        return def && (def.subject !== subject || def.tier <= skill.tier);
+      });
     }
 
     function finishBaseline() {
       enterScreen("results");
       const profile = getActiveProfile();
-      // Highest tier answered correctly (or default to 1)
-      const calcTier = (arr) => {
-        const right = arr.filter(x => x.correct).map(x => x.tier);
-        if (right.length === 0) return 1;
-        return Math.min(4, Math.max(...right));
-      };
-      profile.skills.reading.tier = calcTier(baselineResults.reading);
-      profile.skills.math.tier = calcTier(baselineResults.math);
+      setTier(profile, "reading", warmup.reading.placed);
+      setTier(profile, "math", warmup.math.placed);
       profile.baselineDone = true;
       profile.stars += 3;
       saveAppState();
       updateHeaderUI();
       launchConfetti();
       playTone("correct");
-
       document.getElementById("main-view").innerHTML = `
         <div class="bg-white rounded-3xl p-8 shadow-soft border-4 border-amber-200 text-center max-w-xl mx-auto animate-pop">
           <div class="text-6xl mb-3">🎉</div>
           <h2 class="text-3xl font-black text-slate-800">All Set, ${escapeHTML(profile.name)}!</h2>
-          <p class="text-slate-500 font-semibold mt-2">We found your perfect starting spots and gave you <b>3 bonus stars</b>!</p>
-          <div class="grid grid-cols-2 gap-4 mt-6">
-            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
-              <div class="text-3xl">📚</div>
-              <div class="text-xs font-extrabold uppercase text-sky-600 mt-1">Reading Start</div>
-              <div class="text-2xl font-black text-sky-900">Tier ${profile.skills.reading.tier}</div>
-            </div>
-            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
-              <div class="text-3xl">🔢</div>
-              <div class="text-xs font-extrabold uppercase text-emerald-600 mt-1">Math Start</div>
-              <div class="text-2xl font-black text-emerald-900">Tier ${profile.skills.math.tier}</div>
-            </div>
-          </div>
+          <p class="text-slate-500 font-semibold mt-2 text-lg">Great warm-up! You earned <b>3 stars</b>!</p>
           <button onclick="renderDashboard()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-6 w-full">
             Start Learning! 🚀
           </button>
         </div>
       `;
+      if (profile.autoRead) later(() => speakText("All set! Great warm-up. You earned 3 stars!"), 600);
+    }
+
+    /* ---------------- CHOOSING THE NEXT QUESTION ---------------- */
+    const correctCount = (list) => list.reduce((n, v) => n + v, 0);
+
+    // Not enough practice yet, or under 70% on recent first tries
+    function needsWork(profile, type) {
+      const r = profile.typeStats[type] || [];
+      return correctCount(r) < 2 || correctCount(r) / r.length < 0.7;
+    }
+
+    function chooseQuestion(profile, subject) {
+      const skill = profile.skills[subject];
+      skill.asked++;
+
+      // 1. A missed problem that is due to come back (never two in a row)
+      if (!attempt || !attempt.isReview) {
+        for (const r of profile.review.filter(r => QUESTION_TYPES[r.type]?.subject === subject && r.due <= skill.asked)) {
+          const q = makeQuestion(r.type, r.params);
+          if (q) return { q, isReview: true };
+          profile.review = profile.review.filter(x => x !== r);
+        }
+      }
+      // 2. Now and then, an easier one from the tier below
+      const tier = skill.tier > 1 && Math.random() < 0.1 ? skill.tier - 1 : skill.tier;
+      // 3. Otherwise lean towards the skills that need work
+      const pool = typesFor(subject, tier).flatMap(k => Array(needsWork(profile, k) ? 3 : 1).fill(k));
+      return { q: freshQuestion(pickRandom(pool)), isReview: false };
+    }
+
+    /* Only the first try counts. Returns "up", "down" or null.
+       Up:   8 of the last 10, or the first 6 in a row, with 2 or more correct in every skill.
+       Down: 3 misses in a row, or 5 misses in the last 8, when more than one skill is a struggle. */
+    function recordFirstTry(profile, q, correct, isReview) {
+      const skill = profile.skills[q.subject];
+      const hit = correct ? 1 : 0;
+      skill.totalAttempts++;
+      skill.totalRight += hit;
+      profile.typeStats[q.type] = [...(profile.typeStats[q.type] || []), hit].slice(-10);
+
+      const same = (r) => r.type === q.type && questionKey(r.type, r.params) === q.key;
+      profile.review = profile.review.filter(r => !same(r));
+      if (!correct) {
+        profile.review.push({ type: q.type, params: q.params, due: skill.asked + randInt(3, 5) });
+        profile.review = profile.review.slice(-12);
+      }
+
+      if (isReview || q.tier !== skill.tier) return null;
+      skill.recent = [...skill.recent, hit].slice(-10);
+      const r = skill.recent, right = correctCount(r);
+      const allSkillsShown = typesFor(q.subject, skill.tier).every(k => correctCount(profile.typeStats[k] || []) >= 2);
+      if (skill.tier < 4 && allSkillsShown && ((r.length >= 10 && right >= 8) || (r.length >= 6 && right === r.length))) {
+        setTier(profile, q.subject, skill.tier + 1);
+        return "up";
+      }
+      const last8 = r.slice(-8);
+      const threeMisses = r.length >= 3 && correctCount(r.slice(-3)) === 0;
+      // One weak skill just gets extra practice. Moving down takes trouble with two or more (if the tier has that many).
+      const levelTypes = typesFor(q.subject, skill.tier);
+      const struggling = levelTypes.filter(k => {
+        const list = profile.typeStats[k] || [];
+        return list.length && correctCount(list) / list.length < 0.5;
+      }).length;
+      const widespread = struggling >= Math.min(2, levelTypes.length);
+      if (skill.tier > 1 && widespread && (threeMisses || last8.length - correctCount(last8) >= 5)) {
+        setTier(profile, q.subject, skill.tier - 1);
+        return "down";
+      }
+      return null;
     }
 
     /* ---------------- PRACTICE LOOP ---------------- */
-    function startPractice(subject) {
+    // mode: "daily" (today's set), "reading", "math" or "mix"
+    function startPractice(mode) {
       playTone("click");
-      activeSubject = subject;
-      nextPracticeQuestion();
+      const profile = getActiveProfile();
+      const daily = mode === "daily" ? todaysSet(profile) : null;
+      const order = daily ? daily.order : mode === "mix" ? shuffle(newOrder(profile)) : Array(SET_SIZE).fill(mode);
+      session = { mode, order, index: daily ? daily.index : 0, fixed: 0, stars: 0, daily };
+      attempt = null;
+      if (session.index >= order.length) renderDashboard();
+      else nextPracticeQuestion();
     }
 
     function nextPracticeQuestion() {
       enterScreen("practice");
-      const profile = getActiveProfile();
-      const tier = profile.skills[activeSubject].tier;
-      currentQuestion = activeSubject === "reading"
-        ? generateReadingQuestion(tier)
-        : generateMathQuestion(tier);
-      renderQuestionCard(false);
+      const { q, isReview } = chooseQuestion(getActiveProfile(), session.order[session.index]);
+      currentQuestion = rememberQuestion(q);
+      attempt = { stage: "main", tries: 0, isReview, shownAt: Date.now() };
+      renderQuestionCard();
     }
 
-    function renderQuestionCard(isBaseline) {
+    // After the help screen: the same problem again, not scored
+    function retryQuestion() {
+      enterScreen("practice");
+      attempt = { stage: "retry", tries: 0, isReview: attempt.isReview, shownAt: Date.now() };
+      renderQuestionCard();
+      showBanner("Now you try it!", "bg-sky-50 text-sky-800 border border-sky-200");
+    }
+
+    function finishQuestion() {
+      session.index++;
+      if (session.daily) session.daily.index = session.index;
+      saveAppState();
+      if (session.index >= session.order.length) finishSet();
+      else nextPracticeQuestion();
+    }
+
+    function finishSet() {
+      enterScreen("results");
+      updateHeaderUI();
+      launchConfetti();
+      playTone("correct");
+      const { fixed, stars } = session;
+      const praise = fixed > 0
+        ? `You kept trying and fixed ${fixed} tricky one${fixed === 1 ? "" : "s"}!`
+        : "You worked carefully all the way through!";
+      document.getElementById("main-view").innerHTML = `
+        <div class="bg-white rounded-3xl p-8 shadow-soft border-4 border-emerald-200 text-center max-w-xl mx-auto w-full animate-pop">
+          <div class="text-6xl mb-3">🌻</div>
+          <h2 class="text-3xl font-black text-slate-800">You did it!</h2>
+          <p class="text-slate-600 font-bold mt-2 text-lg">${praise}</p>
+          <div class="text-2xl font-black text-amber-500 mt-4">⭐ +${stars}</div>
+          <button onclick="goHome()" class="tap-btn shadow-3d-green bg-teal-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-6 w-full">All done! 👋</button>
+          <button onclick="renderDashboard()" class="tap-btn text-slate-600 font-bold text-lg mt-2 w-full">I want to do more</button>
+        </div>
+      `;
+      if (getActiveProfile().autoRead) later(() => speakText(`You did it! ${praise}`), 700);
+    }
+
+    /* ---------------- QUESTION CARD ---------------- */
+    function showBanner(text, look) {
+      const banner = document.getElementById("feedback-banner");
+      if (!banner) return;
+      banner.className = `mb-4 rounded-2xl p-3 text-center font-extrabold text-lg ${look}`;
+      banner.textContent = text;
+    }
+
+    function optionSpeakersOn() {
+      return currentQuestion.sayOptions === "always" || (attempt.stage !== "warmup" && (attempt.tries > 0 || attempt.stage === "retry"));
+    }
+
+    function optionsHTML() {
+      const say = optionSpeakersOn();
+      return currentQuestion.options.map((opt, i) => `
+        <div class="opt-row" id="opt-${i}">
+          <button onclick="submitAnswer(${i})" class="opt-main tap-btn shadow-3d-slate bg-slate-50 border-2 border-slate-200 rounded-2xl px-3 py-4 text-xl sm:text-2xl font-extrabold text-slate-800">${opt}</button>
+          ${say ? `<button onclick="speakOption(${i})" class="opt-say" aria-label="Hear this answer">🔊</button>` : ""}
+        </div>`).join("");
+    }
+
+    function speakOption(i) {
+      speakText(String(currentQuestion.options[i]));
+    }
+
+    function renderQuestionCard() {
       updateHeaderUI();
       const q = currentQuestion;
-      const progressHeader = isBaseline
+      const warm = attempt.stage === "warmup";
+      const top = warm
         ? `<div class="mb-3 flex items-center justify-between text-sm font-extrabold text-amber-700 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2">
-             <span>✨ Quick Warm-Up Check</span>
-             <span>${baselineIndex + 1} / ${baselineQueue.length}</span>
+             <span>✨ Quick Warm-Up</span><span>Question ${warmup.count}</span>
            </div>`
-        : `<div class="mb-3 flex items-center justify-between">
-             <button onclick="renderDashboard()" class="tap-btn px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" style="min-height:44px;">← Back</button>
-             <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold uppercase tracking-wide">
-               ${q.subject === "reading" ? "📚 Reading" : "🔢 Math"} • Tier ${q.tier}
-             </span>
+        : `<div class="mb-3 flex items-center justify-between gap-3">
+             <button onclick="renderDashboard()" class="tap-btn px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm" style="min-height:44px;">← Back</button>
+             ${setDotsHTML(session.index, session.order.length)}
+             <span class="text-2xl" role="img" aria-label="${q.subject}">${q.subject === "reading" ? "📚" : "🔢"}</span>
            </div>`;
+      const readButton = (label, action) => `
+        <button onclick="${action}" class="tap-btn shrink-0 px-4 py-2 rounded-2xl bg-amber-100 text-amber-900 font-extrabold text-sm flex items-center gap-1.5 border border-amber-300" style="min-height:48px;">
+          <span>🔊</span><span>${label}</span>
+        </button>`;
 
       document.getElementById("main-view").innerHTML = `
         <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-soft border-4 border-white max-w-2xl mx-auto w-full animate-pop q-card">
-          ${progressHeader}
-
-          <!-- PROMPT + READ TO ME BUTTON -->
+          ${top}
           <div class="flex items-start justify-between gap-3 mb-5 q-prompt">
             <h2 class="text-xl sm:text-2xl font-black text-slate-800 leading-snug text-left">${q.prompt}</h2>
-            <button onclick="speakText(currentQuestion.speak)" class="tap-btn shrink-0 px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm flex items-center gap-1.5 border border-amber-300" style="min-height:48px;">
-              <span>🔊</span>
-              <span class="hidden sm:inline">Read</span>
-            </button>
+            <div class="flex gap-2">
+              ${q.story ? readButton("Story", "speakText(currentQuestion.story)") : ""}
+              ${readButton(q.story ? "Question" : "Read", "speakText(currentQuestion.speak)")}
+            </div>
           </div>
-
-          <!-- VISUAL DISPLAY -->
-          <div class="my-5 text-center q-display">
-            ${q.displayHTML}
-          </div>
-
-          <!-- FEEDBACK BANNER -->
-          <div id="feedback-banner" class="hidden mb-4 rounded-2xl p-3 text-center font-extrabold text-lg"></div>
-
-          <!-- OPTIONS GRID -->
-          <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-5 q-options ${q.subject === "math" ? "math-opts" : ""}">
-            ${q.options.map((opt, idx) => `
-              <button onclick="submitAnswer(${idx})" class="tap-btn shadow-3d-slate bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 rounded-2xl px-4 py-4 text-xl sm:text-2xl font-extrabold text-slate-800">
-                ${opt}
-              </button>
-            `).join("")}
-          </div>
+          <div class="my-5 text-center q-display">${q.displayHTML}</div>
+          <div id="feedback-banner" class="hidden"></div>
+          <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-5 q-options ${q.subject === "math" ? "math-opts" : ""}">${optionsHTML()}</div>
+          ${warm ? `<div class="text-center mt-3"><button onclick="dontKnowYet()" class="tap-btn px-6 rounded-2xl bg-slate-100 text-slate-600 font-bold text-lg" style="min-height:50px;">🤔 I don't know yet</button></div>` : ""}
         </div>
       `;
+      if (getActiveProfile().autoRead) {
+        const intro = attempt.stage === "retry" ? "Now you try it! " : "";
+        later(() => speakText(intro + (q.autoSpeak || q.speak)), 350);
+      }
     }
 
-    function submitAnswer(optionIdx) {
-      if (feedbackLock) return;
-      feedbackLock = true;
-      const chosen = currentQuestion.options[optionIdx];
-      const isCorrect = String(chosen) === String(currentQuestion.answer);
+    function giveStar() {
+      getActiveProfile().stars++;
+      session.stars++;
+    }
 
-      if (currentView === "baseline") {
-        baselineResults[currentQuestion.subject].push({ tier: currentQuestion.tier, correct: isCorrect });
-        playTone(isCorrect ? "correct" : "click");
-        const banner = document.getElementById("feedback-banner");
-        banner.classList.remove("hidden");
-        banner.className = "mb-4 rounded-2xl p-3 text-center font-extrabold text-lg bg-sky-50 text-sky-800 border border-sky-200";
-        banner.textContent = "Got it! Moving to the next warm-up...";
-        later(() => {
-          baselineIndex++;
-          nextBaselineQuestion();
-        }, 650);
+    function submitAnswer(i) {
+      // Ignore taps in the first moment, so fast tapping can't answer a question by accident
+      if (feedbackLock || Date.now() - attempt.shownAt < 400) return;
+      feedbackLock = true;
+      stopSpeech();
+      const q = currentQuestion;
+      const isCorrect = String(q.options[i]) === String(q.answer);
+
+      if (attempt.stage === "warmup") {
+        answerWarmup(isCorrect, false);
         return;
       }
 
-      // Adaptive Practice Mode
       const profile = getActiveProfile();
-      const skill = profile.skills[currentQuestion.subject];
-      skill.totalAttempts++;
+      const firstTry = attempt.stage === "main" && attempt.tries === 0;
+      const change = firstTry ? recordFirstTry(profile, q, isCorrect, attempt.isReview) : null;
+      attempt.tries++;
+      const row = document.getElementById(`opt-${i}`);
 
       if (isCorrect) {
-        skill.totalRight++;
-        skill.streakRight++;
-        skill.streakWrong = 0;
-        profile.stars++;
-
-        let leveledUp = false;
-        if (skill.streakRight >= 3 && skill.tier < 4) {
-          skill.tier++;
-          skill.streakRight = 0;
-          leveledUp = true;
-        }
+        giveStar();
+        if (!firstTry) session.fixed++;
         saveAppState();
         updateHeaderUI();
+        row.classList.add("answer");
         playTone("correct");
         launchConfetti();
-
-        const banner = document.getElementById("feedback-banner");
-        banner.classList.remove("hidden");
-        banner.className = "mb-4 rounded-2xl p-3 text-center font-extrabold text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-300";
-        banner.innerHTML = leveledUp
-          ? `🎉 Awesome! You leveled up to <b>Tier ${skill.tier}</b>!`
-          : `⭐ Great job! +1 star`;
-
-        later(() => nextPracticeQuestion(), leveledUp ? 1700 : 1050);
-      } else {
-        skill.streakWrong++;
-        skill.streakRight = 0;
-        if (skill.streakWrong >= 2 && skill.tier > 1) {
-          skill.tier--;
-          skill.streakWrong = 0;
-        }
-        saveAppState();
-        playTone("boop");
-        // Launch interactive step-by-step scaffolding!
-        later(() => renderWalkthrough(currentQuestion), 350);
+        showBanner(
+          change === "up" ? "🎉 Wow! You're ready for something new!"
+            : firstTry ? "⭐ Great job! +1 star" : "🌟 You kept trying and fixed it! +1 star",
+          "bg-emerald-100 text-emerald-800 border-2 border-emerald-300");
+        later(finishQuestion, change === "up" || !firstTry ? 1700 : 1100);
+        return;
       }
+
+      saveAppState();
+      playTone("boop");
+      row.classList.add("tried");
+
+      // Missed it again right after the help screen: show the answer kindly and move on
+      if (attempt.stage === "retry") {
+        const right = q.options.findIndex(o => String(o) === String(q.answer));
+        document.getElementById(`opt-${right}`).classList.add("answer");
+        showBanner("Here's the answer. We'll practice it again soon!", "bg-sky-50 text-sky-800 border border-sky-200");
+        speakText(`The answer is ${q.answer}. We'll practice it again soon!`);
+        later(finishQuestion, 2600 + String(q.answer).length * 60);
+        return;
+      }
+
+      // First miss: a hint and one more try (unless there were only two choices)
+      if (attempt.tries === 1 && q.options.length > 2) {
+        document.getElementById("options-grid").innerHTML = optionsHTML();
+        document.getElementById(`opt-${i}`).classList.add("tried");
+        showBanner(`💡 ${q.hint}`, "bg-amber-50 text-amber-900 border-2 border-amber-200");
+        speakText(q.hint);
+        attempt.shownAt = Date.now();
+        feedbackLock = false;
+        return;
+      }
+      later(() => renderWalkthrough(q), 450);
     }
 
     /* =====================================================================
@@ -1679,7 +1851,7 @@
 
             <div class="mt-4">
               <button onclick="returnToPractice()" class="tap-btn text-slate-500 font-bold text-sm underline" style="min-height:40px;">
-                Got it! Try the next question →
+                I'm ready to try it! →
               </button>
             </div>
           </div>
@@ -1710,7 +1882,7 @@
             <div class="flex flex-wrap justify-center gap-2.5 my-5 max-w-md mx-auto">${dots}</div>
             <div class="text-2xl font-black text-sky-700 mb-4">${w.a} − ${w.b} = ${w.a - w.b}</div>
             <button onclick="returnToPractice()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4">
-              Got it! Next Question →
+              Now you try it! →
             </button>
           </div>
         `;
@@ -1755,7 +1927,7 @@
           <h2 class="text-2xl font-black text-slate-800 mb-2">Let's break it into smaller steps!</h2>
           ${bodyHTML}
           <button onclick="returnToPractice()" class="tap-btn shadow-3d-blue bg-blue-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-2">
-            Got it! Next Question →
+            Now you try it! →
           </button>
         </div>
       `;
@@ -1839,7 +2011,7 @@
         <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mt-5">
           <div class="text-2xl font-black text-emerald-800">✅ ${text}</div>
           <button onclick="returnToPractice()" class="tap-btn shadow-3d-green bg-teal-500 text-white font-black text-xl rounded-2xl px-8 py-4 mt-4">
-            Got it! Next Question →
+            Now you try it! →
           </button>
         </div>`;
     }
@@ -2046,7 +2218,7 @@
 
     function returnToPractice() {
       playTone("click");
-      nextPracticeQuestion();
+      retryQuestion();
     }
 
     /* =====================================================================
@@ -2096,6 +2268,16 @@
         const rAcc = r.totalAttempts ? Math.round((r.totalRight / r.totalAttempts) * 100) : 0;
         const mAcc = m.totalAttempts ? Math.round((m.totalRight / m.totalAttempts) * 100) : 0;
         const todayMins = Math.floor((p.dailySeconds[todayISO()] || 0) / 60);
+        const tierRow = (subject) => `
+          <div class="flex items-center justify-between gap-2 mt-2">
+            <button onclick="changeTier('${p.id}', '${subject}', -1)" class="px-2 rounded-xl bg-slate-100 font-bold text-xs flex-1" style="min-height:44px;" ${p.skills[subject].tier <= 1 ? "disabled" : ""}>Easier</button>
+            <button onclick="changeTier('${p.id}', '${subject}', 1)" class="px-2 rounded-xl bg-slate-100 font-bold text-xs flex-1" style="min-height:44px;" ${p.skills[subject].tier >= 4 ? "disabled" : ""}>Harder</button>
+          </div>`;
+        // A skill is flagged after 5 or more recent first tries with fewer than half correct
+        const stuck = Object.keys(p.typeStats).filter(k => {
+          const def = QUESTION_TYPES[k], list = p.typeStats[k];
+          return def && def.tier <= p.skills[def.subject].tier && list.length >= 5 && correctCount(list) / list.length < 0.5;
+        }).map(k => QUESTION_TYPES[k].name);
         return `
           <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-4">
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -2107,14 +2289,19 @@
             </div>
             <div class="grid grid-cols-2 gap-2 text-sm font-bold text-slate-700 mb-3">
               <div class="bg-white rounded-xl p-2 border border-slate-200">
-                📚 Reading: <b>Tier ${r.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${rAcc}% (${r.totalRight}/${r.totalAttempts})</span>
+                📚 Reading: <b>Tier ${r.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${rAcc}% (${r.totalRight}/${r.totalAttempts})</span>${tierRow("reading")}
               </div>
               <div class="bg-white rounded-xl p-2 border border-slate-200">
-                🔢 Math: <b>Tier ${m.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${mAcc}% (${m.totalRight}/${m.totalAttempts})</span>
+                🔢 Math: <b>Tier ${m.tier}</b><br><span class="text-xs text-slate-500">Accuracy: ${mAcc}% (${m.totalRight}/${m.totalAttempts})</span>${tierRow("math")}
               </div>
             </div>
+            ${stuck.length ? `<div class="text-sm font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2 mb-3">💛 Could use your help with: ${stuck.join(", ")}</div>` : ""}
+            <label class="flex items-center gap-3 text-sm font-bold text-slate-700 mb-3" style="min-height:44px;">
+              <input type="checkbox" class="w-6 h-6" onchange="setAutoRead('${p.id}', this.checked)" ${p.autoRead ? "checked" : ""} />
+              Read questions aloud automatically
+            </label>
             <div class="flex flex-wrap gap-2">
-              <button onclick="triggerRetakeBaseline('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retake Baseline</button>
+              <button onclick="triggerRetakeBaseline('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">Retake Warm-Up</button>
               <button onclick="resetProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-800 font-bold text-xs">Reset Profile</button>
             </div>
           </div>
@@ -2167,6 +2354,23 @@
         if (currentView === "home") renderHome();
         else updateHeaderUI();
       }
+    }
+
+    function changeTier(id, subject, step) {
+      const p = appState.profiles.find(x => x.id === id);
+      if (!p) return;
+      setTier(p, subject, p.skills[subject].tier + step);
+      saveAppState();
+      // Leave the old question behind if this child is mid-session
+      if (id === activeProfileId && currentView !== "dashboard") showHome();
+      renderParentDashboard();
+    }
+
+    function setAutoRead(id, on) {
+      const p = appState.profiles.find(x => x.id === id);
+      if (!p) return;
+      p.autoRead = on;
+      saveAppState();
     }
 
     function triggerRetakeBaseline(id) {
